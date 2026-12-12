@@ -77,6 +77,7 @@ export const projects = [
   },
   {
     slug: 'sonoria',
+    year: '2026',
     cover: '/projects/sonoria.webp',
     title: 'SonorIA',
     technologies: [

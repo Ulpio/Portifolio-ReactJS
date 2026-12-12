@@ -1,6 +1,6 @@
 // Machine-readable views of cvData (JSON-LD, plain-text resume, llms.txt).
 // Built at prerender time so the page, the CV and AI readers share one source.
-import { cvData } from './cvData.js';
+import { cvData, pick, periodLabel } from './cvData.js';
 import { linkedProjects } from './projects.js';
 import { CV_FILES } from './cvFiles.js';
 import en from '../i18n/locales/en.json';
@@ -8,12 +8,6 @@ import pt from '../i18n/locales/pt-BR.json';
 
 const SITE = 'https://ulpionetto.dev';
 const copy = { en, pt };
-const pick = (field, lang) => (field && typeof field === 'object' && !Array.isArray(field) ? field[lang] ?? field.en : field);
-
-const years = (period) => {
-  const [start, end] = period.split(/\s*[–-]\s*/);
-  return { start, end: end ?? start };
-};
 
 const allSkills = (lang) => [
   ...cvData.skills.languages,
@@ -22,6 +16,14 @@ const allSkills = (lang) => [
   ...cvData.skills.devops,
   ...pick(cvData.skills.practices, lang),
 ];
+
+const role = (exp, lang) => ({
+  '@type': 'OrganizationRole',
+  roleName: pick(exp.role, lang),
+  startDate: exp.start,
+  ...(exp.end ? { endDate: exp.end } : {}),
+  [exp.end === null ? 'worksFor' : 'alumniOf']: { '@type': 'Organization', name: pick(exp.company, 'en') },
+});
 
 export function buildJsonLd(lang, pageUrl) {
   const person = {
@@ -33,21 +35,22 @@ export function buildJsonLd(lang, pageUrl) {
     email: `mailto:${cvData.contact.email}`,
     telephone: cvData.contact.phone.replace(/[^\d+]/g, ''),
     url: `${SITE}/`,
-    address: { '@type': 'PostalAddress', addressCountry: 'BR' },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: cvData.contact.city,
+      addressRegion: cvData.contact.region,
+      addressCountry: 'BR',
+    },
     sameAs: [cvData.contact.github, cvData.contact.linkedin],
     knowsAbout: allSkills(lang),
     knowsLanguage: cvData.languages.map((l) => l.lang.en),
-    alumniOf: cvData.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
-    worksFor: cvData.experience.map((exp) => {
-      const { start, end } = years(exp.period);
-      return {
-        '@type': 'EmployeeRole',
-        roleName: pick(exp.role, lang),
-        startDate: start,
-        endDate: end,
-        worksFor: { '@type': 'Organization', name: exp.company },
-      };
-    }),
+    // Current roles go under worksFor, past roles and school under alumniOf
+    // (schema.org Role pattern), so readers don't take old jobs as current.
+    worksFor: cvData.experience.filter((exp) => exp.end === null).map((exp) => role(exp, lang)),
+    alumniOf: [
+      ...cvData.experience.filter((exp) => exp.end !== null).map((exp) => role(exp, lang)),
+      ...cvData.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
+    ],
     subjectOf: Object.entries(CV_FILES).map(([l, file]) => ({
       '@type': 'DigitalDocument',
       name: l === 'pt' ? 'Currículo (PDF)' : 'Resume (PDF)',
@@ -121,6 +124,7 @@ export function buildResumeText(lang) {
     cvData.name,
     pick(cvData.title, lang),
     [c.email, c.phone, pick(c.location, lang), c.linkedinShort, c.githubShort, 'ulpionetto.dev'].join(' | '),
+    pick(c.workMode, lang),
     '',
     h.summary,
     ...pick(cvData.summary, lang),
@@ -131,7 +135,7 @@ export function buildResumeText(lang) {
     h.experience,
   ];
   for (const exp of cvData.experience) {
-    lines.push(`${exp.company} | ${pick(exp.role, lang)} | ${exp.period}`);
+    lines.push(`${pick(exp.company, lang)} | ${pick(exp.role, lang)} | ${periodLabel(exp, lang)}`);
     for (const hl of pick(exp.highlights, lang)) lines.push(`- ${hl}`);
     lines.push('');
   }
@@ -140,7 +144,7 @@ export function buildResumeText(lang) {
     lines.push(`${p.title} | ${p.demoLink}`, `- ${copy[lang].projectData[p.slug].summary}`);
   }
   lines.push('', h.education);
-  for (const e of cvData.education) lines.push(`${pick(e.degree, lang)} | ${e.institution} | ${e.period}`);
+  for (const e of cvData.education) lines.push(`${pick(e.degree, lang)} | ${e.institution} | ${periodLabel(e, lang)} | ${pick(e.status, lang)}`);
   lines.push('', h.languages, cvData.languages.map((l) => `${pick(l.lang, lang)}: ${pick(l.level, lang)}`).join(', '), '');
   return lines.join('\n');
 }
@@ -150,9 +154,9 @@ export function buildLlmsTxt() {
   return [
     `# ${cvData.name}`,
     '',
-    `> ${pick(cvData.title, 'en')}, Brazil. ${pick(cvData.summary, 'en')[1]}`,
+    `> ${pick(cvData.summary, 'en')[0]}`,
     '',
-    `Location: ${c.location.en} · Contact: ${c.email} · ${c.linkedin} · ${c.github}`,
+    `Location: ${c.location.en} (${c.workMode.en.toLowerCase()}) · Contact: ${c.email} · ${c.linkedin} · ${c.github}`,
     '',
     '## Resume',
     `- [Resume (plain text, English)](${SITE}/resume.txt)`,

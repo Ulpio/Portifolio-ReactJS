@@ -4,7 +4,7 @@
 // built-in fonts only. Visual identity follows the site: serif for the name
 // and headings, terracotta accent.
 import { Document, Page, View, Text, Link, StyleSheet } from '@react-pdf/renderer';
-import { cvData } from '../../data/cvData.js';
+import { cvData, pick, periodLabel } from '../../data/cvData.js';
 import { skillRows, sideProjects } from '../../data/profile.js';
 import en from '../../i18n/locales/en.json';
 import pt from '../../i18n/locales/pt-BR.json';
@@ -15,12 +15,12 @@ const MUTED = '#5c5850';
 const LINE = '#dedad2';
 
 const s = StyleSheet.create({
-  page: { paddingVertical: 34, paddingHorizontal: 42, fontSize: 9.5, fontFamily: 'Helvetica', color: TEXT },
+  page: { paddingVertical: 30, paddingHorizontal: 42, fontSize: 9.5, fontFamily: 'Helvetica', color: TEXT },
   name: { fontFamily: 'Times-Roman', fontSize: 26, marginBottom: 2 },
   title: { fontSize: 11.5, fontFamily: 'Helvetica-Bold', color: ACCENT, marginBottom: 4 },
   contact: { fontSize: 8.5, color: MUTED },
   rule: { borderBottomWidth: 1, borderBottomColor: TEXT, marginTop: 10 },
-  section: { marginTop: 12 },
+  section: { marginTop: 10 },
   heading: {
     fontFamily: 'Times-Roman',
     fontSize: 13,
@@ -30,15 +30,15 @@ const s = StyleSheet.create({
     borderBottomWidth: 0.75,
     borderBottomColor: LINE,
   },
-  para: { lineHeight: 1.35, marginBottom: 4 },
-  skill: { lineHeight: 1.3, marginBottom: 2.5 },
+  para: { marginBottom: 5 },
+  skill: { marginBottom: 3 },
   bold: { fontFamily: 'Helvetica-Bold' },
-  job: { marginBottom: 9 },
+  job: { marginBottom: 7 },
   jobHead: { fontFamily: 'Helvetica-Bold', fontSize: 10.5 },
   jobMeta: { fontSize: 9, color: MUTED, marginBottom: 3 },
-  bullet: { flexDirection: 'row', marginBottom: 2 },
+  bullet: { flexDirection: 'row', marginBottom: 3.5 },
   bulletMark: { width: 9, color: ACCENT },
-  bulletText: { flex: 1, lineHeight: 1.3 },
+  bulletText: { flex: 1 },
   link: { color: ACCENT, textDecoration: 'none' },
 });
 
@@ -54,8 +54,6 @@ const L = {
     docTitle: 'Ulpio Netto - Engenheiro de Software Backend - Currículo',
   },
 };
-
-const pick = (field, lang) => (field && typeof field === 'object' && !Array.isArray(field) ? field[lang] ?? field.en : field);
 
 function Section({ title, children }) {
   return (
@@ -82,6 +80,7 @@ function CVDocument({ lang = 'en' }) {
   const title = pick(cvData.title, lang);
 
   const contactLine = [c.email, c.phone, pick(c.location, lang), c.linkedinShort, c.githubShort, 'ulpionetto.dev'].join('  |  ');
+  const workMode = pick(c.workMode, lang);
 
   return (
     <Document
@@ -97,6 +96,7 @@ function CVDocument({ lang = 'en' }) {
         <Text style={s.name}>{cvData.name}</Text>
         <Text style={s.title}>{title}</Text>
         <Text style={s.contact}>{contactLine}</Text>
+        <Text style={s.contact}>{workMode}</Text>
         <View style={s.rule} />
 
         <Section title={l.summary}>
@@ -109,13 +109,17 @@ function CVDocument({ lang = 'en' }) {
               <Text style={s.bold}>{label}: </Text>{items}
             </Text>
           ))}
+          <Text style={s.skill}>
+            <Text style={s.bold}>{l.languages}: </Text>
+            {cvData.languages.map((lg) => `${pick(lg.lang, lang)} (${pick(lg.level, lang).toLowerCase()})`).join(', ')}
+          </Text>
         </Section>
 
         <Section title={l.experience}>
           {cvData.experience.map((exp) => (
-            <View key={exp.slug} style={s.job} wrap={false}>
-              <Text style={s.jobHead}>{exp.company}</Text>
-              <Text style={s.jobMeta}>{pick(exp.role, lang)}  |  {exp.period}</Text>
+            <View key={exp.slug} style={s.job}>
+              <Text style={s.jobHead} minPresenceAhead={60}>{pick(exp.company, lang)}</Text>
+              <Text style={s.jobMeta}>{pick(exp.role, lang)}  |  {periodLabel(exp, lang)}</Text>
               {pick(exp.highlights, lang).map((h) => <Bullet key={h}>{h}</Bullet>)}
             </View>
           ))}
@@ -138,16 +142,11 @@ function CVDocument({ lang = 'en' }) {
           {cvData.education.map((e) => (
             <View key={e.institution} style={s.job}>
               <Text style={s.jobHead}>{e.institution}</Text>
-              <Text style={s.jobMeta}>{pick(e.degree, lang)}  |  {e.period}</Text>
+              <Text style={s.jobMeta}>{pick(e.degree, lang)}  |  {periodLabel(e, lang)}  |  {pick(e.status, lang)}</Text>
             </View>
           ))}
         </Section>
 
-        <Section title={l.languages}>
-          <Text style={s.skill}>
-            {cvData.languages.map((lg) => `${pick(lg.lang, lang)}: ${pick(lg.level, lang)}`).join('  |  ')}
-          </Text>
-        </Section>
       </Page>
     </Document>
   );

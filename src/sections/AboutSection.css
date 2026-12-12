@@ -41,8 +41,9 @@
 
 .about__figure {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw, 4.25rem);
+  font-size: clamp(2.4rem, 3.6vw, 3.1rem);
   line-height: 1;
+  white-space: nowrap;
   letter-spacing: -0.03em;
   color: var(--accent);
 }
@@ -54,6 +55,6 @@
 
 @media (min-width: 640px) {
   .about__figures {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1.35fr 1fr 1fr;
   }
 }

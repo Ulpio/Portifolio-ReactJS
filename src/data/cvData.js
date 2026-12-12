@@ -1,6 +1,9 @@
 /**
- * Single source for the CV PDF, the plain-text resume, JSON-LD and llms.txt
- * (see src/data/profile.js). The site's copy for roles lives in i18n.
+ * Single source for the site's Experience section, the CV PDF, the plain-text
+ * resume, JSON-LD and llms.txt (see src/data/profile.js).
+ *
+ * Dates: `start`/`end` are ISO (YYYY or YYYY-MM); `end: null` means current.
+ * Use periodLabel() to display them.
  */
 
 export const cvData = {
@@ -9,7 +12,13 @@ export const cvData = {
   contact: {
     email: 'ulpionetto0@gmail.com',
     phone: '+55 82 9 9811-8668',
-    location: { en: 'Brazil', pt: 'Brasil' },
+    city: 'Maceió',
+    region: 'AL',
+    location: { en: 'Maceió, Brazil', pt: 'Maceió, Brasil' },
+    workMode: {
+      en: 'Open to remote, hybrid or on-site roles, and to relocation',
+      pt: 'Aberto a remoto, híbrido ou presencial, e a realocação',
+    },
     linkedin: 'https://linkedin.com/in/ulpionetto',
     linkedinShort: 'linkedin.com/in/ulpionetto',
     github: 'https://github.com/Ulpio',
@@ -22,19 +31,14 @@ export const cvData = {
     pt: 'Engenheiro de Software Backend',
   },
 
-  headline: {
-    en: 'Go · Java · REST APIs · Microservices · AWS · Kubernetes',
-    pt: 'Go · Java · APIs REST · Microsserviços · AWS · Kubernetes',
-  },
-
   summary: {
     en: [
-      'Software Engineer with 5+ years of experience designing and building REST APIs, microservices, and cloud-native infrastructure. Proficient in Go (Golang), Java, PostgreSQL/MySQL, Docker, Kubernetes, and AWS.',
-      'Track record of migrating legacy systems to modern stacks (up to 75% faster response times), leading a backend team, and shipping production systems for enterprise clients. Strong focus on clean architecture, observability, and CI/CD.',
+      'Backend software engineer with 5+ years building REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently on the conversational team at Nio, working on Java microservices.',
+      'Has led two teams: a 4-person backend team that moved a state-government platform with 20,000+ users from JavaScript to Go, cutting average API response time from 200 ms to 60 ms, and a multidisciplinary team (AI, frontend, backend, research) that shipped the SonorIA MVP.',
     ],
     pt: [
-      'Engenheiro de Software com 5+ anos de experiência projetando e construindo APIs REST, microsserviços e infraestrutura cloud-native. Proficiente em Go (Golang), Java, PostgreSQL/MySQL, Docker, Kubernetes e AWS.',
-      'Histórico de migração de sistemas legados para stacks modernas (respostas até 75% mais rápidas), liderança de time de backend e entrega de sistemas em produção para clientes corporativos. Foco em arquitetura limpa, observabilidade e CI/CD.',
+      'Engenheiro de software backend com mais de 5 anos construindo APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje no time conversacional da Nio, trabalhando com microsserviços em Java.',
+      'Liderou dois times: um time de backend de 4 pessoas que migrou de JavaScript para Go uma plataforma do governo estadual com mais de 20 mil usuários, reduzindo o tempo médio de resposta da API de 200 ms para 60 ms, e um time multidisciplinar (IA, frontend, backend, pesquisa) que entregou o MVP da SonorIA.',
     ],
   },
 
@@ -44,8 +48,8 @@ export const cvData = {
     frameworks: ['Gin', 'SQLC', 'GORM', 'Spring Boot', 'React', 'FastAPI', 'Next.js'],
     devops: ['AWS (EC2, S3, SQS, SNS, RDS)', 'Docker', 'Kubernetes', 'Terraform', 'Nginx', 'GitHub Actions', 'ArgoCD', 'CI/CD'],
     practices: {
-      en: ['Microservices Architecture', 'REST API Design', 'Event-Driven Architecture', 'Infrastructure as Code', 'GitOps', 'Observability (OpenTelemetry, Jaeger)', 'Agile / Scrum'],
-      pt: ['Arquitetura de Microsserviços', 'Design de APIs REST', 'Arquitetura Orientada a Eventos', 'Infraestrutura como Código', 'GitOps', 'Observabilidade (OpenTelemetry, Jaeger)', 'Ágil / Scrum'],
+      en: ['Microservices Architecture', 'REST API Design', 'Event-Driven Architecture', 'Infrastructure as Code', 'GitOps', 'Observability (OpenTelemetry, Jaeger)', 'Technical Leadership', 'Agile / Scrum'],
+      pt: ['Arquitetura de Microsserviços', 'Design de APIs REST', 'Arquitetura Orientada a Eventos', 'Infraestrutura como Código', 'GitOps', 'Observabilidade (OpenTelemetry, Jaeger)', 'Liderança Técnica', 'Ágil / Scrum'],
     },
   },
 
@@ -56,20 +60,50 @@ export const cvData = {
         pt: 'Bacharelado em Ciência da Computação',
       },
       institution: 'Afya Unima',
-      period: '2022 – 2026',
+      start: '2022',
+      end: '2026',
+      status: { en: 'Completed', pt: 'Concluído' },
     },
   ],
 
   experience: [
     {
-      slug: 'yes',
-      stack: 'Go · TypeScript · MySQL · AWS SQS/SNS · S3 · Kubernetes · Terraform · ArgoCD',
-      company: 'Yes Technology',
-      period: '2025 – 2026',
-      role: {
-        en: 'Backend Software Engineer',
-        pt: 'Engenheiro de Software Backend',
+      slug: 'nio',
+      company: 'Nio',
+      start: '2026-07',
+      end: null,
+      role: { en: 'Software Engineer (Mid-level)', pt: 'Engenheiro de Software Pleno' },
+      stack: 'Java · Microservices',
+      highlights: {
+        en: ['Member of the conversational team, building and maintaining the team\'s Java microservices'],
+        pt: ['Integrante do time conversacional, desenvolvendo e mantendo os microsserviços do time em Java'],
       },
+    },
+    {
+      slug: 'sonoria',
+      company: 'SonorIA',
+      start: '2026-02',
+      end: '2026-12',
+      role: { en: 'Tech Lead (Freelance)', pt: 'Tech Lead (Freelance)' },
+      stack: 'Node.js · TypeScript · Python · FastAPI · Next.js · PostgreSQL',
+      highlights: {
+        en: [
+          'Led the delivery of the MVP of an AI platform that analyzes auditory electrophysiology exams (PEATE, PEAC, VEMP) to support clinicians',
+          'Coordinated a multidisciplinary team across AI, frontend, backend and research',
+        ],
+        pt: [
+          'Liderei a entrega do MVP de uma plataforma com IA que analisa exames eletrofisiológicos auditivos (PEATE, PEAC, VEMP) para apoiar profissionais de saúde',
+          'Coordenei um time multidisciplinar de IA, frontend, backend e pesquisa',
+        ],
+      },
+    },
+    {
+      slug: 'yes',
+      company: 'Yes Technology',
+      start: '2025-09',
+      end: '2026-06',
+      role: { en: 'Backend Software Engineer', pt: 'Engenheiro de Software Backend' },
+      stack: 'Go · TypeScript · MySQL · PostgreSQL · AWS SQS/SNS · S3 · Kubernetes · Terraform · ArgoCD',
       highlights: {
         en: [
           'Designed and shipped a field-level privacy system (LGPD) that audits 100% of sensitive-data access, with a justified-access flow, masking, and an audit trail in Go, rolled out gradually behind a feature flag',
@@ -89,14 +123,11 @@ export const cvData = {
     },
     {
       slug: 'guia',
-      stack: 'Go · Java · PostgreSQL · AWS EC2 · S3',
       company: 'guIA Travel Hub',
-      type: { en: 'Contract', pt: 'Contrato' },
-      period: '2025',
-      role: {
-        en: 'Backend Developer (Contract)',
-        pt: 'Desenvolvedor Backend (Contrato)',
-      },
+      start: '2025',
+      end: '2025',
+      role: { en: 'Backend Developer (Freelance)', pt: 'Desenvolvedor Backend (Freelance)' },
+      stack: 'Go · Java · PostgreSQL · AWS EC2 · S3',
       highlights: {
         en: [
           'Hired to architect and deliver the MVP backend in Go/Java for an AI-powered travel itinerary platform',
@@ -114,13 +145,11 @@ export const cvData = {
     },
     {
       slug: 'registartt',
-      stack: 'Go · Gin · SQLC · PostgreSQL',
       company: 'Registartt',
-      period: '2024 – 2025',
-      role: {
-        en: 'Backend Software Engineer',
-        pt: 'Engenheiro de Software Backend',
-      },
+      start: '2024',
+      end: '2025',
+      role: { en: 'Backend Software Engineer', pt: 'Engenheiro de Software Backend' },
+      stack: 'Go · Gin · SQLC · PostgreSQL',
       highlights: {
         en: [
           'Built the platform backend from scratch in Go (Gin, SQLC), delivering a REST API with authentication and authorization',
@@ -136,23 +165,23 @@ export const cvData = {
     },
     {
       slug: 'oxetech',
+      company: { en: 'OxeTech (State Government of Alagoas)', pt: 'OxeTech (Governo de Alagoas)' },
+      start: '2021',
+      end: '2025',
+      role: { en: 'Backend Team Lead', pt: 'Tech Lead de Backend' },
       stack: 'Go · Java · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · AWS',
-      company: 'OxeTech (State Government of Alagoas)',
-      period: '2021 – 2025',
-      role: {
-        en: 'Backend Team Lead',
-        pt: 'Tech Lead de Backend',
-      },
       highlights: {
         en: [
-          'Migrated a legacy JavaScript API to Go across 50+ endpoints, achieving up to 75% faster response times, as backend team lead',
-          'Led the backend team, coordinating backend, frontend, and DevOps workflows',
-          'Designed and maintained services in Go, Java, and Node.js with PostgreSQL and MongoDB',
+          'Led a 4-person backend team through the migration of a legacy JavaScript API to Go (50+ endpoints), cutting average response time from 200 ms to 60 ms',
+          'Platform serves 20,000+ registered users and about 1,500 visits per day',
+          'Coordinated backend, frontend and DevOps workflows',
+          'Designed and maintained services in Go, Java and Node.js with PostgreSQL and MongoDB',
           'Managed Docker/Kubernetes deployments on AWS with automated CI/CD pipelines',
         ],
         pt: [
-          'Migrei uma API legada em JavaScript para Go em 50+ endpoints, alcançando tempos de resposta até 75% mais rápidos, como team lead do backend',
-          'Liderei o time de backend, coordenando workflows de backend, frontend e DevOps',
+          'Liderei um time de backend de 4 pessoas na migração de uma API legada em JavaScript para Go (50+ endpoints), reduzindo o tempo médio de resposta de 200 ms para 60 ms',
+          'Plataforma com mais de 20 mil usuários cadastrados e cerca de 1.500 acessos por dia',
+          'Coordenei os fluxos de trabalho de backend, frontend e DevOps',
           'Projetei e mantive serviços em Go, Java e Node.js com PostgreSQL e MongoDB',
           'Gerenciei deploys Docker/Kubernetes na AWS com pipelines CI/CD automatizados',
         ],
@@ -165,5 +194,26 @@ export const cvData = {
     { lang: { en: 'English', pt: 'Inglês' }, level: { en: 'Fluent', pt: 'Fluente' } },
     { lang: { en: 'Mandarin Chinese', pt: 'Mandarim' }, level: { en: 'Beginner', pt: 'Iniciante' } },
   ],
-
 };
+
+const MONTHS = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+};
+
+/** Localized value from a `{ en, pt }` field, or the field itself. */
+export const pick = (field, lang) =>
+  field && typeof field === 'object' && !Array.isArray(field) ? field[lang] ?? field.en : field;
+
+const dateLabel = (iso, lang) => {
+  const [y, m] = iso.split('-');
+  return m ? `${MONTHS[lang][Number(m) - 1]} ${y}` : y;
+};
+
+/** "Jul 2026 – Present", "2021 – 2025", "2025". */
+export function periodLabel({ start, end }, lang) {
+  const from = dateLabel(start, lang);
+  if (end === null) return `${from} – ${lang === 'pt' ? 'atual' : 'Present'}`;
+  const to = dateLabel(end, lang);
+  return from === to ? from : `${from} – ${to}`;
+}
