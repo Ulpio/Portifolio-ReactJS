@@ -33,11 +33,11 @@ export const cvData = {
 
   summary: {
     en: [
-      'Backend software engineer with 5+ years building REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently on the conversational team at Nio, working on Java microservices.',
+      'Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently on the conversational team at Nio, working on Java microservices.',
       'Has led two teams: a 4-person backend team that moved a state-government platform with 20,000+ users from JavaScript to Go, cutting average API response time from 200 ms to 60 ms, and a multidisciplinary team (AI, frontend, backend, research) that shipped the SonorIA MVP.',
     ],
     pt: [
-      'Engenheiro de software backend com mais de 5 anos construindo APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje no time conversacional da Nio, trabalhando com microsserviços em Java.',
+      'Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje no time conversacional da Nio, trabalhando com microsserviços em Java.',
       'Liderou dois times: um time de backend de 4 pessoas que migrou de JavaScript para Go uma plataforma do governo estadual com mais de 20 mil usuários, reduzindo o tempo médio de resposta da API de 200 ms para 60 ms, e um time multidisciplinar (IA, frontend, backend, pesquisa) que entregou o MVP da SonorIA.',
     ],
   },
@@ -124,8 +124,8 @@ export const cvData = {
     {
       slug: 'guia',
       company: 'guIA Travel Hub',
-      start: '2025',
-      end: '2025',
+      start: '2025-06',
+      end: '2025-10',
       role: { en: 'Backend Developer (Freelance)', pt: 'Desenvolvedor Backend (Freelance)' },
       stack: 'Go · Java · PostgreSQL · AWS EC2 · S3',
       highlights: {
@@ -146,8 +146,8 @@ export const cvData = {
     {
       slug: 'registartt',
       company: 'Registartt',
-      start: '2024',
-      end: '2025',
+      start: '2024-10',
+      end: '2025-03',
       role: { en: 'Backend Software Engineer', pt: 'Engenheiro de Software Backend' },
       stack: 'Go · Gin · SQLC · PostgreSQL',
       highlights: {
@@ -166,8 +166,8 @@ export const cvData = {
     {
       slug: 'oxetech',
       company: { en: 'OxeTech (State Government of Alagoas)', pt: 'OxeTech (Governo de Alagoas)' },
-      start: '2021',
-      end: '2025',
+      start: '2022-03',
+      end: '2025-09',
       role: { en: 'Backend Team Lead', pt: 'Tech Lead de Backend' },
       stack: 'Go · Java · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · AWS',
       highlights: {
@@ -210,7 +210,7 @@ const dateLabel = (iso, lang) => {
   return m ? `${MONTHS[lang][Number(m) - 1]} ${y}` : y;
 };
 
-/** "Jul 2026 – Present", "2021 – 2025", "2025". */
+/** "Jul 2026 – Present", "2022 – 2025", "2025". */
 export function periodLabel({ start, end }, lang) {
   const from = dateLabel(start, lang);
   if (end === null) return `${from} – ${lang === 'pt' ? 'atual' : 'Present'}`;

@@ -14,7 +14,7 @@
   },
   "about": {
     "title": "Sobre",
-    "p1": "Trabalho como engenheiro de software há mais de cinco anos, quase sempre do lado do servidor. Hoje estou no time conversacional da Nio, trabalhando com microsserviços em Java.",
+    "p1": "Trabalho como engenheiro de software desde 2022, quase sempre do lado do servidor. Hoje estou no time conversacional da Nio, trabalhando com microsserviços em Java.",
     "p2": "Antes, construí sistemas corporativos em Go na AWS na Yes Technology: privacidade de dados por campo seguindo a LGPD, geração de relatórios orientada a filas e deploy em Kubernetes com Terraform e ArgoCD. Também liderei dois times: o de backend do OxeTech e o time multidisciplinar que entregou o MVP da SonorIA.",
     "tools": {
       "languages": "Linguagens",
@@ -43,6 +43,9 @@
     "newTab": "(abre em nova aba)"
   },
   "projectData": {
+    "nio": {
+      "summary": "Provedora de internet fibra (antiga Oi Fibra). Faço parte do time conversacional, desenvolvendo microsserviços em Java."
+    },
     "vergo": {
       "summary": "Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe."
     },
@@ -76,6 +79,6 @@
   },
   "seo": {
     "title": "Ulpio Netto – Engenheiro de Software Backend (Go, Java, AWS)",
-    "description": "Ulpio Netto, Engenheiro de Software Backend com mais de 5 anos em Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS. Currículo e projetos."
+    "description": "Ulpio Netto, Engenheiro de Software Backend desde 2022, com Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS. Currículo e projetos."
   }
 }

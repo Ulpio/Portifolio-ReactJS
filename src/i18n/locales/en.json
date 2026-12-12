@@ -14,7 +14,7 @@
   },
   "about": {
     "title": "About",
-    "p1": "I have been a software engineer for more than five years, almost always on the server side. Today I am on the conversational team at Nio, working on Java microservices.",
+    "p1": "I have worked as a software engineer since 2022, almost always on the server side. Today I am on the conversational team at Nio, working on Java microservices.",
     "p2": "Before that I built enterprise systems in Go on AWS at Yes Technology: field-level data privacy under Brazil's LGPD, queue-driven report generation, and Kubernetes deployments managed with Terraform and ArgoCD. I have also led two teams: OxeTech's backend team and the multidisciplinary team behind the SonorIA MVP.",
     "tools": {
       "languages": "Languages",
@@ -43,6 +43,9 @@
     "newTab": "(opens in a new tab)"
   },
   "projectData": {
+    "nio": {
+      "summary": "Brazilian fiber internet provider (formerly Oi Fibra). I am on the conversational team, building Java microservices."
+    },
     "vergo": {
       "summary": "Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing."
     },
@@ -76,6 +79,6 @@
   },
   "seo": {
     "title": "Ulpio Netto – Backend Software Engineer (Go, Java, AWS)",
-    "description": "Ulpio Netto, Backend Software Engineer with 5+ years in Go, Java, REST APIs, microservices, Docker, Kubernetes and AWS. Resume, experience and projects."
+    "description": "Ulpio Netto, Backend Software Engineer working since 2022 with Go, Java, REST APIs, microservices, Docker, Kubernetes and AWS. Resume, experience and projects."
   }
 }

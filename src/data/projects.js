@@ -1,5 +1,17 @@
 export const projects = [
   {
+    slug: 'nio',
+    cover: '/projects/nio.webp',
+    year: '2026',
+    title: 'Nio',
+    technologies: [
+      { name: 'Java', badge: 'java-badge' },
+      { name: 'Microservices', badge: 'microservices-badge' },
+    ],
+    demoLink: 'https://www.niointernet.com.br',
+    external: true,
+  },
+  {
     slug: 'registartt',
     title: 'Registartt',
     technologies: [
@@ -32,7 +44,7 @@ export const projects = [
   {
     slug: 'oxetech',
     cover: '/projects/oxetech.webp',
-    year: '2021–2025',
+    year: '2022–2025',
     title: 'OxeTech',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
