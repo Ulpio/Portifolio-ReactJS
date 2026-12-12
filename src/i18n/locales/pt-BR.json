@@ -116,11 +116,7 @@
     }
   },
   "experience": {
-    "label": "// experience",
     "title": "Experiência",
-    "subtitle": "Trajetória profissional em ordem cronológica reversa.",
-    "highlightsAria": "Destaques",
-    "timelineAria": "Histórico de experiência profissional",
     "roles": {
       "yes": {
         "role": "Desenvolvedor Backend | Engenheiro de Software",

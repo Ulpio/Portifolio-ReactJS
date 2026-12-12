@@ -66,6 +66,7 @@ export const cvData = {
   experience: [
     {
       slug: 'yes',
+      stack: 'Go · TypeScript · MySQL · AWS SQS/SNS · S3 · Kubernetes · Terraform · ArgoCD',
       company: 'Yes Technology',
       period: '2025 – 2026',
       role: {
@@ -91,6 +92,7 @@ export const cvData = {
     },
     {
       slug: 'guia',
+      stack: 'Go · Java · PostgreSQL · AWS EC2 · S3',
       company: 'guIA Travel Hub',
       type: { en: 'Freelance', pt: 'Freelance' },
       period: '2025',
@@ -115,6 +117,7 @@ export const cvData = {
     },
     {
       slug: 'vergo',
+      stack: 'Go · PostgreSQL · SQLC · Stripe · S3 · GitHub Actions',
       company: 'Vergo',
       type: { en: 'Personal Project', pt: 'Projeto Pessoal' },
       period: '2025',
@@ -137,6 +140,7 @@ export const cvData = {
     },
     {
       slug: 'registartt',
+      stack: 'Go · Gin · SQLC · PostgreSQL',
       company: 'Registartt',
       period: '2024 – 2025',
       role: {
@@ -158,6 +162,7 @@ export const cvData = {
     },
     {
       slug: 'oxetech',
+      stack: 'Go · Java · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · AWS',
       company: 'OxeTech (State Government of Alagoas)',
       period: '2021 – 2025',
       role: {

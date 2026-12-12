@@ -116,11 +116,7 @@
     }
   },
   "experience": {
-    "label": "// experience",
     "title": "Experience",
-    "subtitle": "Professional journey in reverse chronological order.",
-    "highlightsAria": "Key achievements",
-    "timelineAria": "Professional experience timeline",
     "roles": {
       "yes": {
         "role": "Backend Developer | Software Engineer",
