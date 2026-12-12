@@ -1,119 +1,39 @@
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { SiGithub } from 'react-icons/si';
-import { MdOpenInNew } from 'react-icons/md';
-import { projects } from '../data/projects';
+import { linkedProjects } from '../data/projects';
 import './ProjectsSection.css';
-
-const TITLE_SLUG_MAP = {
-  'Plataforma Registartt': 'registartt',
-  'Vergo': 'vergo',
-  'OxeTech': 'oxetech',
-  'guIA Travel Hub': 'guia',
-  'Yes Technology': 'yes',
-  'SonorIA': 'sonoria',
-};
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
-};
-
-function ProjectCard({ project }) {
-  const { t } = useTranslation();
-  const slug = TITLE_SLUG_MAP[project.title] || project.title.toLowerCase().replace(/\s+/g, '-');
-
-  const isGitHub = project.demoLink && project.demoLink.includes('github.com');
-  const isExternal = project.external && project.demoLink && project.demoLink !== '#';
-  const hasLink = project.demoLink && project.demoLink !== '#';
-
-  const description = t(`projectData.${slug}.description`, { defaultValue: project.description });
-
-  return (
-    <article className="project-card">
-      <div className="project-card__image-wrapper">
-        <img
-          src={project.imageUrl}
-          alt={project.title}
-          loading="lazy"
-          className="project-card__image"
-          data-slug={project.slug}
-        />
-      </div>
-
-      <div className="project-card__body">
-        <div className="project-card__top">
-          <h3 className="project-card__title">{project.title}</h3>
-          <div className="project-card__links" aria-label={t('projects.techAria')}>
-            {hasLink && isGitHub && (
-              <a
-                href={project.demoLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card__icon-btn"
-                aria-label={t('projects.viewOnGithub', { name: project.title })}
-              >
-                <SiGithub size={15} aria-hidden="true" />
-              </a>
-            )}
-            {hasLink && isExternal && !isGitHub && (
-              <a
-                href={project.demoLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card__icon-btn"
-                aria-label={t('projects.visitProject', { name: project.title })}
-              >
-                <MdOpenInNew size={15} aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </div>
-
-        <p className="project-card__description">{description}</p>
-
-        <ul className="project-card__tech-list" aria-label={t('projects.techAria')}>
-          {project.technologies.map((tech) => (
-            <li key={tech.name} className="project-card__tech-badge">
-              {tech.name}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </article>
-  );
-}
+import { asset } from '../data/site';
 
 function ProjectsSection() {
   const { t } = useTranslation();
 
   return (
-    <section id="projects" className="projects-section" aria-labelledby="projects-heading">
-      <div className="projects-section__inner">
-        <span className="projects-section__label">{t('projects.label')}</span>
-        <h2 id="projects-heading" className="projects-section__title">
-          {t('projects.title')}
-        </h2>
-        <p className="projects-section__subtitle">{t('projects.subtitle')}</p>
+    <section id="projects" className="section" aria-labelledby="projects-heading">
+      <div className="container">
+        <h2 id="projects-heading" className="section__title projects__heading">{t('projects.title')}</h2>
 
-        <motion.div
-          className="projects-section__grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-        >
-          {projects.map((project) => (
-            <motion.div key={project.title} variants={cardVariants}>
-              <ProjectCard project={project} />
-            </motion.div>
+        <ul className="projects">
+          {linkedProjects.map((p) => (
+            <li key={p.slug}>
+              <a className="project" href={p.demoLink} target="_blank" rel="noopener noreferrer">
+                <div className="project__media">
+                  <img src={asset(p.cover)} alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                </div>
+                <div className="project__head">
+                  <h3 className="project__name">{p.title}</h3>
+                  <span className="project__year mono muted">
+                    {p.year}
+                    <span className="project__arrow" aria-hidden="true">↗</span>
+                    <span className="sr-only">{t('projects.newTab')}</span>
+                  </span>
+                </div>
+                <p className="project__summary">{t(`projectData.${p.slug}.summary`)}</p>
+                <p className="project__stack mono muted">
+                  {p.technologies.map((tech) => tech.name).join(' · ')}
+                </p>
+              </a>
+            </li>
           ))}
-        </motion.div>
+        </ul>
       </div>
     </section>
   );

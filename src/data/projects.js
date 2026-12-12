@@ -1,7 +1,19 @@
 export const projects = [
   {
+    slug: 'nio',
+    cover: '/projects/nio.webp',
+    year: '2026',
+    title: 'Nio',
+    technologies: [
+      { name: 'Java', badge: 'java-badge' },
+      { name: 'Microservices', badge: 'microservices-badge' },
+    ],
+    demoLink: 'https://www.niointernet.com.br',
+    external: true,
+  },
+  {
     slug: 'registartt',
-    title: 'Plataforma Registartt',
+    title: 'Registartt',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
       { name: 'PostgreSQL', badge: 'postgres-badge' },
@@ -13,10 +25,12 @@ export const projects = [
   },
   {
     slug: 'vergo',
+    cover: '/projects/vergo.webp',
+    year: '2025',
     title: 'Vergo',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
-      { name: 'Postgres', badge: 'postgres-badge' },
+      { name: 'PostgreSQL', badge: 'postgres-badge' },
       { name: 'Gin', badge: 'gin-badge' },
       { name: 'SQLC', badge: 'sqlc-badge' },
       { name: 'Stripe', badge: 'stripe-badge' },
@@ -29,11 +43,13 @@ export const projects = [
   },
   {
     slug: 'oxetech',
+    cover: '/projects/oxetech.webp',
+    year: '2022–2025',
     title: 'OxeTech',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
       { name: 'JavaScript', badge: 'js-badge' },
-      { name: 'Postgres', badge: 'postgres-badge' },
+      { name: 'PostgreSQL', badge: 'postgres-badge' },
     ],
     demoLink: 'https://oxetech.al.gov.br',
     imageUrl: 'oxetechlab.png',
@@ -45,7 +61,7 @@ export const projects = [
     technologies: [
       { name: 'Go', badge: 'go-badge' },
       { name: 'React', badge: 'react-badge' },
-      { name: 'Postgres', badge: 'postgres-badge' },
+      { name: 'PostgreSQL', badge: 'postgres-badge' },
       { name: 'GORM', badge: 'gorm-badge' },
       { name: 'AWS S3', badge: 's3-badge' },
       { name: 'AWS EC2', badge: 'ec2-badge' },
@@ -55,6 +71,8 @@ export const projects = [
   },
   {
     slug: 'yes',
+    cover: '/projects/yes.webp',
+    year: '2025–2026',
     title: 'Yes Technology',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
@@ -71,6 +89,8 @@ export const projects = [
   },
   {
     slug: 'sonoria',
+    year: '2026',
+    cover: '/projects/sonoria.webp',
     title: 'SonorIA',
     technologies: [
       { name: 'Node.js', badge: 'node-badge' },
@@ -86,7 +106,4 @@ export const projects = [
   },
 ];
 
-const FEATURED_TITLES = ['Vergo', 'Plataforma Registartt', 'Yes Technology'];
-export const previewProjects = FEATURED_TITLES.map(
-  (title) => projects.find((p) => p.title === title)
-).filter(Boolean);
+export const linkedProjects = projects.filter((p) => p.demoLink && p.demoLink !== '#');

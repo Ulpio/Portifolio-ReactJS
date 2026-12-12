@@ -1,63 +1,69 @@
 .footer {
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-color);
-  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(4rem, 10vw, 8rem);
 }
 
-.footer__inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+.footer__cta {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.footer__lede {
+  max-width: 48ch;
+  margin-bottom: 2.5rem;
+}
+
+.footer__email-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 2rem;
 }
 
-.footer__left {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+.footer__email {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4.2vw, 2.5rem);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color var(--ease);
 }
 
-.footer__name {
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 0.95rem;
+.footer__email:hover {
+  color: var(--accent);
 }
 
 .footer__copy {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
-.footer__built {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.footer__socials {
+.footer__links {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: clamp(4rem, 10vw, 7rem);
 }
 
-.footer__icon-link {
+.footer__links button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.footer__bottom {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-color);
-  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
-  text-decoration: none;
-}
-
-.footer__icon-link:hover {
-  color: var(--accent-blue);
-  border-color: var(--accent-blue);
-  background: var(--accent-blue-bg);
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
 }

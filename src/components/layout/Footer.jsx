@@ -1,50 +1,65 @@
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SiGithub, SiLinkedin } from 'react-icons/si';
-import { MdEmail } from 'react-icons/md';
+import { cvData } from '../../data/cvData';
+import { cvHref } from '../../data/cvFiles';
 import './Footer.css';
 
-function Footer() {
+function CopyEmail({ email }) {
   const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Clipboard API needs a secure context; without it, fall back to mailto.
+  if (typeof navigator === 'undefined' || !navigator.clipboard) return null;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  };
+
+  return (
+    <button type="button" className="footer__copy link" onClick={copy}>
+      <span aria-live="polite">{copied ? t('footer.copied') : t('footer.copy')}</span>
+    </button>
+  );
+}
+
+function Footer() {
+  const { t, i18n } = useTranslation();
+  const { email, github, linkedin, phone } = cvData.contact;
+  const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}`;
   const year = new Date().getFullYear();
 
   return (
-    <footer className="footer" role="contentinfo">
-      <div className="footer__inner">
-        <div className="footer__left">
-          <span className="footer__name">Ulpio Netto</span>
-          <span className="footer__copy">&copy; {year} — {t('footer.rights')}</span>
-          <span className="footer__built">{t('footer.builtWith')}</span>
+    <footer id="contact" className="footer accent-block" aria-labelledby="contact-heading">
+      <div className="container">
+        <h2 id="contact-heading" className="footer__cta">{t('footer.cta')}</h2>
+        <p className="footer__lede muted">{t('footer.lede')}</p>
+
+        <div className="footer__email-row">
+          <a className="footer__email" href={`mailto:${email}`}>{email}</a>
+          <CopyEmail email={email} />
         </div>
 
-        <nav aria-label={t('footer.socialAria')} className="footer__socials">
-          <a
-            href="https://github.com/Ulpio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer__icon-link"
-            aria-label={t('footer.githubAria')}
-          >
-            <SiGithub size={17} aria-hidden="true" />
-          </a>
+        <ul className="footer__links">
+          <li><a className="link" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>
+          <li><a className="link" href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a className="link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a className="link" href={cvHref(i18n.language)} download>{t('hero.downloadCV')}</a></li>
+        </ul>
 
-          <a
-            href="https://linkedin.com/in/ulpionetto"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer__icon-link"
-            aria-label={t('footer.linkedinAria')}
-          >
-            <SiLinkedin size={17} aria-hidden="true" />
-          </a>
-
-          <a
-            href="mailto:ulpionetto0@gmail.com"
-            className="footer__icon-link"
-            aria-label={t('footer.emailAria')}
-          >
-            <MdEmail size={18} aria-hidden="true" />
-          </a>
-        </nav>
+        <div className="footer__bottom muted">
+          <span>© {year} Ulpio Netto</span>
+          <a className="link" href="#top">{t('footer.backToTop')}</a>
+        </div>
       </div>
     </footer>
   );

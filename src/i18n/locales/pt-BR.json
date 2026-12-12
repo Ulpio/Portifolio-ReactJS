@@ -1,239 +1,84 @@
 {
   "nav": {
     "about": "Sobre",
-    "skills": "Skills",
     "projects": "Projetos",
     "experience": "Experiência",
     "contact": "Contato",
     "backToTop": "Ulpio Netto - voltar ao topo"
   },
   "hero": {
-    "badge": "Disponível para oportunidades",
-    "subtitle": "Desenvolvedor Backend · Go & Java",
-    "bio": "Engenheiro de Software com 5+ anos de experiência construindo APIs REST, microsserviços e infraestrutura cloud. Go, Java, PostgreSQL, Kubernetes e AWS são minha stack diária.",
-    "viewProjects": "Ver Projetos",
-    "getInTouch": "Entrar em Contato",
-    "downloadCV": "Baixar CV",
-    "generatingCV": "Gerando...",
-    "githubAria": "GitHub de Ulpio Netto",
-    "linkedinAria": "LinkedIn de Ulpio Netto",
-    "scrollAria": "Rolar para a seção Sobre"
+    "downloadCV": "Baixar CV ↓",
+    "lede": "Construo backends em Go e Java que aguentam produção: APIs, migração de sistemas legados e infraestrutura na AWS.",
+    "meta": "Maceió, Brasil · remoto, híbrido ou presencial · aberto a realocação",
+    "email": "Email"
   },
   "about": {
-    "label": "// about me",
-    "title": "Sobre mim",
-    "p1": "Desenvolvedor Backend e Engenheiro de Software com foco em Go, Java, APIs REST e arquitetura de microsserviços. Trabalho com Docker, Kubernetes, AWS, PostgreSQL/MySQL e pipelines de CI/CD.",
-    "p2": "Construí backends do zero (Registartt, guIA Travel Hub) e trabalhei em projetos como OxeTech, SonorIA e Yes Technology, com migração de bases legadas, design de APIs REST e liderança técnica de time.",
-    "p3": "Stack principal: Go, Java, Node.js, PostgreSQL, MySQL, MongoDB, AWS, Docker, Kubernetes, Terraform e práticas de DevOps para entregas seguras e previsíveis.",
-    "stats": {
-      "years": "anos de experiência",
-      "projects": "projetos entregues",
-      "users": "usuários impactados",
-      "countries": "países atendidos"
-    },
-    "terminal": {
-      "location": "\"Brasil\"",
-      "email": "\"ulpionetto0@gmail.com\"",
-      "stack": "\"Go, Java, AWS, K8s\"",
-      "openTo": "\"novas oportunidades\"",
-      "languages": "\"EN (Fluente), 中文 (Estudando)\""
-    },
-    "terminalAria": "Informações de contato em estilo terminal"
-  },
-  "skills": {
-    "label": "// skills",
-    "title": "Tecnologias",
-    "subtitle": "Ferramentas e tecnologias que uso no dia a dia.",
-    "categories": {
+    "title": "Sobre",
+    "p1": "Trabalho como engenheiro de software desde 2022, quase sempre do lado do servidor. Hoje estou no time conversacional da Nio, trabalhando com microsserviços em Java.",
+    "p2": "Antes, construí sistemas corporativos em Go na AWS na Yes Technology: privacidade de dados por campo seguindo a LGPD, geração de relatórios orientada a filas e deploy em Kubernetes com Terraform e ArgoCD. Também liderei dois times: o de backend do OxeTech e o time multidisciplinar que entregou o MVP da SonorIA.",
+    "tools": {
       "languages": "Linguagens",
-      "frameworks": "Frameworks & Libs",
-      "databases": "Bancos de Dados",
-      "infra": "Infra & Cloud"
+      "frameworks": "Frameworks",
+      "databases": "Dados",
+      "infra": "Infra",
+      "spoken": "Idiomas"
     },
-    "skillsInAria": "Habilidades em {{category}}"
+    "figures": [
+      {
+        "value": "200→60 ms",
+        "label": "tempo médio de resposta da API do OxeTech depois da migração para Go que liderei"
+      },
+      {
+        "value": "20 mil+",
+        "label": "usuários cadastrados no OxeTech, cerca de 1.500 acessos por dia"
+      },
+      {
+        "value": "100%",
+        "label": "dos acessos a dados sensíveis auditados pelo sistema LGPD que construí na Yes"
+      }
+    ]
   },
   "projects": {
-    "label": "// projects",
     "title": "Projetos",
-    "subtitle": "Alguns dos projetos que desenvolvi e nos quais atuei.",
-    "viewOnGithub": "Ver {{name}} no GitHub",
-    "visitProject": "Visitar {{name}}",
-    "techAria": "Tecnologias utilizadas"
+    "newTab": "(abre em nova aba)"
   },
   "projectData": {
-    "registartt": {
-      "description": "Backend da plataforma da Registartt para gerenciamento de registros, com API REST, autenticação, cache distribuído e processamento assíncrono de tarefas.",
-      "features": [
-        "API REST com autenticação e autorização",
-        "Cache distribuído para reduzir latência",
-        "Processamento assíncrono de tarefas",
-        "Logs estruturados e monitoramento",
-        "Documentação interativa da API"
-      ]
+    "nio": {
+      "summary": "Provedora de internet fibra (antiga Oi Fibra). Faço parte do time conversacional, desenvolvendo microsserviços em Java."
     },
     "vergo": {
-      "description": "Boilerplate SaaS open source em Go, com foco em multi-tenant, RBAC, autenticação JWT, integração com Postgres/sqlc, S3 e Stripe. Demonstra boas práticas de arquitetura, segurança e CI/CD.",
-      "features": [
-        "Autenticação JWT (login, signup, refresh)",
-        "RBAC (controle de acesso baseado em papéis)",
-        "Multi-tenant (isolamento de organizações)",
-        "Integração com AWS S3 via presigned URLs",
-        "Integração com Stripe para billing",
-        "CRUD de projetos com audit log",
-        "CI/CD com GitHub Actions (build + test)",
-        "Dependabot e CodeQL para segurança e atualização"
-      ]
+      "summary": "Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe."
     },
     "oxetech": {
-      "description": "Plataforma do Governo do Estado de Alagoas para ensino de tecnologia. Reescrevi a API de JavaScript para Go, com respostas até 75% mais rápidas e diferentes níveis de acesso.",
-      "features": [
-        "Reescrita da API de JavaScript para Go",
-        "Processamento de dados em tempo real",
-        "Diferentes níveis de acesso e regras de negócio",
-        "Respostas até 75% mais rápidas",
-        "API organizada e fácil de manter"
-      ]
-    },
-    "guia": {
-      "description": "Hub de turismo que usa IA para montar roteiros de viagem personalizados a partir do perfil do viajante.",
-      "features": [
-        "Criação de roteiros dinâmicos com base em preferências e orçamento",
-        "Exportação de itinerários completos em PDF",
-        "Cadastro e gestão de perfis de viajantes",
-        "Sugestões de hotéis, restaurantes e atrações",
-        "Integração com APIs externas para dados atualizados de turismo",
-        "Organização diária do roteiro com dicas locais"
-      ]
+      "summary": "Plataforma de ensino de tecnologia do Governo de Alagoas; API migrada de JavaScript para Go."
     },
     "yes": {
-      "description": "Plataforma corporativa low-code orientada a um motor BPMN, com backend distribuído em Go na AWS. Atuei no core da plataforma, criei um microsserviço de geração assíncrona de relatórios (PDF/XLS) e evoluí a camada de master data (MySQL). Entreguei também um sistema de privacidade a nível de campo, com acesso justificado e auditoria, alinhado à LGPD.",
-      "features": [
-        "Motor BPMN para orquestração de processos de negócio",
-        "Sistema de privacidade a nível de campo (LGPD): acesso justificado, mascaramento de dados sensíveis e trilha de auditoria",
-        "Microsserviço em Go para geração assíncrona de relatórios em PDF e XLS",
-        "Restrição de objetos (object restriction) com controle de acesso e erros rastreáveis por UUID",
-        "Comunicação event-driven entre microsserviços via AWS SQS com envelope SNS",
-        "Camada de master data em MySQL: modelo Objectclass/Relationclass e dezenas de migrations versionadas",
-        "Deploy em Kubernetes (Istio) na AWS com Terraform e GitOps via ArgoCD",
-        "Observabilidade com tracing distribuído (OpenTelemetry/Jaeger) e logs estruturados"
-      ]
+      "summary": "Plataforma low-code corporativa com motor BPMN e backend distribuído em Go na AWS."
     },
     "sonoria": {
-      "description": "Plataforma web com IA para análise automatizada de exames eletrofisiológicos auditivos (PEATE, PEAC, VEMP), para apoiar profissionais de saúde na decisão clínica.",
-      "features": [
-        "Análise automatizada de exames auditivos com IA (modelo CRNN)",
-        "Upload e processamento de arquivos de exame (.txt)",
-        "Marcação de picos e ondas manual e assistida por IA",
-        "Visualização interativa de formas de onda",
-        "Autenticação com perfis (profissional, estudante, professor)",
-        "Migração de dados de sistemas legados (EPWin)"
-      ]
+      "summary": "Plataforma web que usa IA para analisar exames eletrofisiológicos auditivos."
     }
   },
   "experience": {
-    "label": "// experience",
-    "title": "Experiência",
-    "subtitle": "Trajetória profissional em ordem cronológica reversa.",
-    "highlightsAria": "Destaques",
-    "timelineAria": "Histórico de experiência profissional",
-    "roles": {
-      "yes": {
-        "role": "Desenvolvedor Backend | Engenheiro de Software",
-        "highlights": [
-          "Projetei e entreguei um sistema de privacidade a nível de campo (LGPD) que audita 100% dos acessos a dados sensíveis, com fluxo de acesso justificado, mascaramento e trilha de auditoria em Go, liberado gradualmente via feature-flag",
-          "Criei do zero um microsserviço em Go de geração assíncrona de relatórios (PDF/XLS), processando centenas de relatórios por mês via AWS SQS/SNS, com storage em S3 e um CLI TypeScript rodando em Kubernetes",
-          "Implementei controle de acesso a nível de objeto que atendeu a requisito de compliance do cliente, cobrindo schema MySQL, regra de negócio e erros rastreáveis por UUID, validado por testes de integração",
-          "Evoluí a camada de master data em MySQL com dezenas de migrations versionadas (modelo Objectclass/Relationclass), corrigindo integridade referencial e traduções",
-          "Sustentei o deploy em Kubernetes (Istio) na AWS via Terraform e GitOps (ArgoCD), com observabilidade por tracing distribuído (OpenTelemetry/Jaeger) e logs estruturados"
-        ]
-      },
-      "guia": {
-        "role": "Desenvolvedor Backend Freelance",
-        "highlights": [
-          "Contratado para arquitetar e entregar o MVP backend em Go/Java para plataforma de roteiros de viagem com IA",
-          "Construí motor de geração dinâmica de itinerários integrando APIs externas de turismo e recomendações de IA",
-          "Projetei schema PostgreSQL para gestão de usuários multi-perfil (viajantes, agências)",
-          "Deploy em AWS EC2 com S3 para armazenamento de assets e pipelines CI/CD automatizados"
-        ]
-      },
-      "vergo": {
-        "role": "Criador & Desenvolvedor Líder",
-        "highlights": [
-          "Criei uma base SaaS production-grade em Go com multi-tenancy, RBAC, auth JWT e billing Stripe, projetada como fundação reutilizável para qualquer produto SaaS",
-          "Implementei manipulação segura de arquivos com AWS S3 presigned URLs e CRUD de projetos com audit log completo",
-          "Implementei CI/CD com GitHub Actions, Dependabot e CodeQL para segurança; open-source como arquitetura de referência"
-        ]
-      },
-      "registartt": {
-        "role": "Desenvolvedor Backend | Engenheiro de Software",
-        "highlights": [
-          "Construí o backend da plataforma do zero em Go (Gin, SQLC), entregando uma API REST com autenticação e autorização",
-          "Projetei uma camada de cache distribuído e processamento assíncrono de tarefas para melhorar o throughput",
-          "Adicionei logs estruturados com dashboards de monitoramento e documentação interativa da API"
-        ]
-      },
-      "oxetech": {
-        "role": "Desenvolvedor Backend | Team Lead",
-        "highlights": [
-          "Migrei uma API legada em JavaScript para Go em 50+ endpoints, alcançando tempos de resposta até 75% mais rápidos, como team lead do backend",
-          "Liderei o time de backend, coordenando workflows de backend, frontend e DevOps",
-          "Projetei e mantive serviços em Go, Java e Node.js com PostgreSQL e MongoDB",
-          "Gerenciei deploys Docker/Kubernetes na AWS com pipelines CI/CD automatizados"
-        ]
-      }
-    },
-    "freelance": "Freelance",
-    "personalProject": "Projeto Pessoal"
-  },
-  "contact": {
-    "label": "// contact",
-    "title": "Contato",
-    "subtitle": "Tem um projeto em mente ou quer conversar sobre uma oportunidade? Entre em contato!",
-    "formAria": "Formulário de contato",
-    "nameLabel": "Nome *",
-    "namePlaceholder": "Seu nome",
-    "emailLabel": "Email *",
-    "emailPlaceholder": "seu@email.com",
-    "messageLabel": "Mensagem *",
-    "messagePlaceholder": "Olá! Gostaria de conversar sobre...",
-    "submit": "Enviar mensagem",
-    "sending": "Enviando...",
-    "errors": {
-      "nameRequired": "Nome é obrigatório",
-      "emailRequired": "Email é obrigatório",
-      "emailInvalid": "Email inválido",
-      "messageRequired": "Mensagem é obrigatória"
-    },
-    "success": "Mensagem enviada com sucesso!",
-    "error": "Falha ao enviar mensagem. Tente novamente."
+    "title": "Experiência"
   },
   "footer": {
-    "rights": "Todos os direitos reservados.",
-    "builtWith": "Desenvolvido com React + Vite",
-    "socialAria": "Links sociais",
-    "githubAria": "GitHub de Ulpio Netto",
-    "linkedinAria": "LinkedIn de Ulpio Netto",
-    "emailAria": "Enviar email para Ulpio Netto"
+    "cta": "Vamos conversar.",
+    "lede": "Tem uma vaga de backend ou um sistema que precisa de ajuda? Email é o jeito mais rápido de falar comigo.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "backToTop": "Voltar ao topo ↑"
   },
   "a11y": {
     "skipToContent": "Pular para o conteúdo principal",
-    "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu",
+    "openMenu": "Menu",
+    "closeMenu": "Fechar",
     "switchToLight": "Mudar para modo claro",
-    "switchToDark": "Mudar para modo escuro"
+    "switchToDark": "Mudar para modo escuro",
+    "mainNav": "Navegação principal"
   },
   "seo": {
-    "title": "Ulpio Netto – Desenvolvedor Backend | Go & Java | Engenheiro de Software",
-    "description": "Portfolio de Ulpio Netto, Desenvolvedor Backend com 5+ anos de experiência em Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS."
-  },
-  "languages": {
-    "label": "// languages",
-    "title": "Idiomas",
-    "portuguese": "Português",
-    "english": "Inglês",
-    "mandarin": "Mandarim",
-    "native": "Nativo",
-    "fluent": "Fluente",
-    "beginner": "Iniciante (estudando)"
+    "title": "Ulpio Netto – Engenheiro de Software Backend (Go, Java, AWS)",
+    "description": "Ulpio Netto, Engenheiro de Software Backend desde 2022, com Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS. Currículo e projetos."
   }
 }

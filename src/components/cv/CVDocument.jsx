@@ -1,488 +1,152 @@
-import {
-  Document,
-  Page,
-  View,
-  Text,
-  StyleSheet,
-  Link,
-} from '@react-pdf/renderer';
-import { cvData } from '../../data/cvData.js';
+// CV PDF, rendered at build time (scripts/prerender.mjs).
+// Layout rules for ATS parsers: one column, every row is a single text run in
+// reading order (company, title, dates), no headers/footers in the text layer,
+// built-in fonts only. Visual identity follows the site: serif for the name
+// and headings, terracotta accent.
+import { Document, Page, View, Text, Link, StyleSheet } from '@react-pdf/renderer';
+import { cvData, pick, periodLabel } from '../../data/cvData.js';
+import { SITE_LABEL } from '../../data/site.js';
+import { skillRows, sideProjects } from '../../data/profile.js';
+import en from '../../i18n/locales/en.json';
+import pt from '../../i18n/locales/pt-BR.json';
 
-/* Only the 3 most impactful projects are shown in the CV */
-const FEATURED_SLUGS = ['yes', 'vergo', 'registartt'];
+const ACCENT = '#9a3c1a';
+const TEXT = '#1a1917';
+const MUTED = '#5c5850';
+const LINE = '#dedad2';
 
-/* ── Colours ─────────────────────────────────────── */
-const ACCENT        = '#2563eb';
-const TEXT_PRIMARY  = '#1a1a1a';
-const TEXT_SECONDARY = '#4b5563';
-const TEXT_MUTED    = '#6b7280';
-const BORDER        = '#e5e7eb';
-
-/* ── Styles ──────────────────────────────────────── */
 const s = StyleSheet.create({
-  page: {
-    paddingTop: 32,
-    paddingBottom: 40,
-    paddingHorizontal: 38,
-    fontSize: 9.5,
-    fontFamily: 'Helvetica',
-    color: TEXT_PRIMARY,
-    /* No lineHeight here — cascading lineHeight causes 2-3× bloat in react-pdf */
-  },
-
-  /* Header — each row is a View so marginBottom is always respected */
-  header: {
-    marginBottom: 12,
-    paddingBottom: 9,
-    borderBottomWidth: 2,
-    borderBottomColor: ACCENT,
-  },
-  nameWrap:    { marginBottom: 4 },
-  titleWrap:   { marginBottom: 2 },
-  headlineWrap:{ marginBottom: 5 },
-  name: {
-    fontSize: 22,
-    fontFamily: 'Helvetica-Bold',
-    color: TEXT_PRIMARY,
-  },
-  titleText: {
-    fontSize: 11,
-    fontFamily: 'Helvetica-Bold',
-    color: ACCENT,
-  },
-  headlineText: {
-    fontSize: 9,
-    color: TEXT_SECONDARY,
-  },
-  /* Contact is a single Text node — avoids all flex overlap */
-  contactText: {
-    fontSize: 8.5,
-    color: TEXT_SECONDARY,
-  },
-
-  /* Section wrapper */
-  section: {
-    marginTop: 10,
-  },
-  sectionTitle: {
-    fontSize: 10.5,
-    fontFamily: 'Helvetica-Bold',
-    color: ACCENT,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
+  page: { paddingVertical: 30, paddingHorizontal: 42, fontSize: 9.5, fontFamily: 'Helvetica', color: TEXT },
+  name: { fontFamily: 'Times-Roman', fontSize: 26, marginBottom: 2 },
+  title: { fontSize: 11.5, fontFamily: 'Helvetica-Bold', color: ACCENT, marginBottom: 4 },
+  contact: { fontSize: 8.5, color: MUTED },
+  rule: { borderBottomWidth: 1, borderBottomColor: TEXT, marginTop: 10 },
+  section: { marginTop: 10 },
+  heading: {
+    fontFamily: 'Times-Roman',
+    fontSize: 13,
+    color: TEXT,
     paddingBottom: 3,
+    marginBottom: 6,
     borderBottomWidth: 0.75,
-    borderBottomColor: BORDER,
-    marginBottom: 6,
+    borderBottomColor: LINE,
   },
-
-  /* Summary — explicit lineHeight so it doesn't inherit from page */
-  paragraph: {
-    marginBottom: 5,
-    fontSize: 9.5,
-    lineHeight: 1.3,
-    color: TEXT_PRIMARY,
-  },
-
-  /* Skills — two columns via paired rows */
-  skillRow: {
-    flexDirection: 'row',
-    marginBottom: 5,
-  },
-  skillColLeft: {
-    flex: 1,
-    paddingRight: 12,
-  },
-  skillColRight: {
-    flex: 1,
-  },
-  skillCatTitle: {
-    fontSize: 9,
-    fontFamily: 'Helvetica-Bold',
-    color: TEXT_PRIMARY,
-    marginBottom: 2,
-  },
-  skillLine: {
-    fontSize: 8.5,
-    color: TEXT_SECONDARY,
-    lineHeight: 1.2,
-  },
-  skillFullRow: {
-    marginBottom: 4,
-  },
-
-  /* Experience */
-  expBlock: {
-    marginBottom: 8,
-  },
-  /* flex row: role (flex:1) on left, period (fixed) on right — no overlap */
-  expHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: 1,
-  },
-  expRole: {
-    flex: 1,
-    fontSize: 10,
-    fontFamily: 'Helvetica-Bold',
-    color: TEXT_PRIMARY,
-    paddingRight: 8,
-  },
-  expPeriod: {
-    flexShrink: 0,
-    fontSize: 8.5,
-    color: TEXT_MUTED,
-  },
-  expCompany: {
-    fontSize: 9,
-    color: TEXT_SECONDARY,
-    marginBottom: 3,
-  },
-  expBullet: {
-    flexDirection: 'row',
-    marginBottom: 2,
-    paddingLeft: 2,
-  },
-  expBulletDot: {
-    width: 10,
-    fontSize: 9,
-    color: ACCENT,
-  },
-  expBulletText: {
-    flex: 1,
-    fontSize: 9,
-    color: TEXT_PRIMARY,
-    lineHeight: 1.25,
-  },
-
-  /* Education */
-  eduBlock: {
-    marginBottom: 6,
-  },
-  eduHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  eduDegree: {
-    flex: 1,
-    fontSize: 10,
-    fontFamily: 'Helvetica-Bold',
-    color: TEXT_PRIMARY,
-    paddingRight: 8,
-  },
-  eduPeriod: {
-    flexShrink: 0,
-    fontSize: 8.5,
-    color: TEXT_MUTED,
-  },
-  eduInstitution: {
-    fontSize: 9,
-    color: TEXT_SECONDARY,
-  },
-
-  /* Projects */
-  projBlock: {
-    marginBottom: 7,
-  },
-  projHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    marginBottom: 2,
-  },
-  projTitle: {
-    fontSize: 10,
-    fontFamily: 'Helvetica-Bold',
-    color: TEXT_PRIMARY,
-    marginRight: 6,
-  },
-  projLink: {
-    fontSize: 8,
-    color: ACCENT,
-    textDecoration: 'none',
-  },
-  projTech: {
-    fontSize: 8.5,
-    color: TEXT_MUTED,
-    marginBottom: 2,
-  },
-  projDesc: {
-    fontSize: 9,
-    color: TEXT_SECONDARY,
-    lineHeight: 1.25,
-  },
-
-  /* Footer — absolute, fixed on every page */
-  footer: {
-    position: 'absolute',
-    bottom: 18,
-    left: 38,
-    right: 38,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    fontSize: 7.5,
-    color: TEXT_MUTED,
-    borderTopWidth: 0.5,
-    borderTopColor: BORDER,
-    paddingTop: 5,
-  },
-  footerLink: {
-    fontSize: 7.5,
-    color: TEXT_MUTED,
-    textDecoration: 'none',
-  },
+  para: { marginBottom: 5 },
+  skill: { marginBottom: 3 },
+  bold: { fontFamily: 'Helvetica-Bold' },
+  job: { marginBottom: 7 },
+  jobHead: { fontFamily: 'Helvetica-Bold', fontSize: 10.5 },
+  jobMeta: { fontSize: 9, color: MUTED, marginBottom: 3 },
+  bullet: { flexDirection: 'row', marginBottom: 3.5 },
+  bulletMark: { width: 9, color: ACCENT },
+  bulletText: { flex: 1 },
+  link: { color: ACCENT, textDecoration: 'none' },
 });
 
-/* ── Label maps ──────────────────────────────────── */
-const labels = {
+const L = {
   en: {
-    summary:    'Professional Summary',
-    skills:     'Technical Skills',
-    experience: 'Professional Experience',
-    education:  'Education',
-    projects:   'Key Projects',
-    langSkills: 'Languages',
-    databases:  'Databases',
-    frameworks: 'Frameworks & Tools',
-    devops:     'DevOps & Cloud',
-    practices:  'Architecture & Practices',
-    spokenLangs: 'Languages',
-    docTitle:   'Resume - Ulpio Netto - Backend Developer',
-    docSubject: 'Resume of Ulpio Netto, Backend Developer and Software Engineer specializing in Go, Java, REST APIs, microservices, AWS, Kubernetes, and cloud infrastructure.',
-    generated:  'Generated from ulpionetto.dev',
+    summary: 'Summary', skills: 'Skills', experience: 'Experience', projects: 'Projects',
+    education: 'Education', languages: 'Languages',
+    docTitle: 'Ulpio Netto - Backend Software Engineer - Resume',
   },
   pt: {
-    summary:    'Resumo Profissional',
-    skills:     'Habilidades T\u00e9cnicas',
-    experience: 'Experi\u00eancia Profissional',
-    education:  'Forma\u00e7\u00e3o Acad\u00eamica',
-    projects:   'Projetos Relevantes',
-    langSkills: 'Linguagens',
-    databases:  'Bancos de Dados',
-    frameworks: 'Frameworks & Ferramentas',
-    devops:     'DevOps & Cloud',
-    practices:  'Arquitetura & Pr\u00e1ticas',
-    spokenLangs: 'Idiomas',
-    docTitle:   'Curr\u00edculo - Ulpio Netto - Desenvolvedor Backend',
-    docSubject: 'Curr\u00edculo de Ulpio Netto, Desenvolvedor Backend e Engenheiro de Software especializado em Go, Java, APIs REST, microsservi\u00e7os, AWS, Kubernetes e infraestrutura cloud.',
-    generated:  'Gerado a partir de ulpionetto.dev',
+    summary: 'Resumo', skills: 'Habilidades', experience: 'Experiência', projects: 'Projetos',
+    education: 'Formação', languages: 'Idiomas',
+    docTitle: 'Ulpio Netto - Engenheiro de Software Backend - Currículo',
   },
 };
 
-/* ── ATS metadata keywords ───────────────────────── */
-const PDF_KEYWORDS = [
-  'Ulpio Netto', 'Backend Developer', 'Software Engineer',
-  'Go', 'Golang', 'Java', 'REST API', 'Microservices',
-  'PostgreSQL', 'AWS', 'Kubernetes', 'Docker', 'Terraform',
-  'CI/CD', 'Node.js', 'TypeScript', 'Python',
-  'Team Lead', 'DevOps', 'Cloud Infrastructure',
-  'Spring Boot', 'Gin', 'SQLC', 'GORM',
-  'Redis', 'MongoDB', 'GitHub Actions', 'ArgoCD',
-  'OpenTelemetry', 'Jaeger', 'Event-Driven Architecture',
-].join(', ');
-
-/* ── Helpers ─────────────────────────────────────── */
-function loc(field, lang) {
-  if (!field) return '';
-  if (typeof field === 'string') return field;
-  return field[lang] || field.en || '';
+function Section({ title, children }) {
+  return (
+    <View style={s.section}>
+      <Text style={s.heading}>{title}</Text>
+      {children}
+    </View>
+  );
 }
 
-function locArr(field, lang) {
-  if (!field) return [];
-  if (Array.isArray(field)) return field;
-  return field[lang] || field.en || [];
+function Bullet({ children }) {
+  return (
+    <View style={s.bullet}>
+      <Text style={s.bulletMark}>–</Text>
+      <Text style={s.bulletText}>{children}</Text>
+    </View>
+  );
 }
 
-function locPeriod(period, lang) {
-  if (!period) return '';
-  return lang === 'pt'
-    ? period.replace('Present', 'Presente')
-    : period;
-}
-
-/* ── Project descriptions (inline, ATS-readable) ── */
-const projDescs = {
-  en: {
-    yes: 'Corporate microservices platform in Go for PDF/XLS report generation integrated with a BPMN engine, inter-service communication via AWS SQS/SNS, Kubernetes deployment via ArgoCD, and Terraform IaC.',
-    vergo: 'Open-source multi-tenant SaaS boilerplate in Go with RBAC, JWT auth, Stripe billing, AWS S3 presigned URLs, project CRUD with audit log, CI/CD via GitHub Actions, and CodeQL security scanning.',
-    registartt: 'Full backend built from scratch in Go (Gin + SQLC): high-performance RESTful API, auth/authz system, distributed caching, async task processing, structured logging, and interactive API docs.',
-  },
-  pt: {
-    yes: 'Plataforma corporativa de microsservi\u00e7os em Go para gera\u00e7\u00e3o de relat\u00f3rios PDF/XLS com motor BPMN, comunica\u00e7\u00e3o via AWS SQS/SNS, deploy Kubernetes via ArgoCD e infraestrutura com Terraform.',
-    vergo: 'Boilerplate SaaS multi-tenant open-source em Go com RBAC, JWT, billing Stripe, AWS S3 presigned URLs, CRUD de projetos com audit log, CI/CD com GitHub Actions e an\u00e1lise CodeQL.',
-    registartt: 'Backend completo constru\u00eddo do zero em Go (Gin + SQLC): API RESTful de alta performance, autentica\u00e7\u00e3o/autoriza\u00e7\u00e3o, cache distribu\u00eddo, processamento ass\u00edncrono e documenta\u00e7\u00e3o interativa.',
-  },
-};
-
-/* ── Component ───────────────────────────────────── */
 function CVDocument({ lang = 'en' }) {
-  const l   = labels[lang] || labels.en;
-  const { name, contact, skills, education, experience } = cvData;
-  const projects  = cvData.projects.filter((p) => FEATURED_SLUGS.includes(p.slug));
-  const summary   = locArr(cvData.summary, lang);
-  const practices = locArr(skills.practices, lang);
-  const location  = loc(contact.location, lang);
+  const l = L[lang] ?? L.en;
+  const copy = lang === 'pt' ? pt : en;
+  const c = cvData.contact;
+  const title = pick(cvData.title, lang);
 
-  /* Build contact line as a single plain string — avoids flex overlap */
-  const contactLine = [
-    contact.email,
-    contact.phone,
-    contact.linkedinShort,
-    contact.githubShort,
-    contact.website.replace('https://', ''),
-    location,
-  ].filter(Boolean).join('  |  ');
+  const contactLine = [c.email, c.phone, pick(c.location, lang), c.linkedinShort, c.githubShort, SITE_LABEL].join('  |  ');
+  const workMode = pick(c.workMode, lang);
 
   return (
     <Document
       title={l.docTitle}
-      author="Ulpio Netto"
-      subject={l.docSubject}
-      keywords={PDF_KEYWORDS}
-      creator="ulpionetto.dev"
-      producer="ulpionetto.dev"
+      author={cvData.name}
+      subject={`${cvData.name} - ${title}`}
+      keywords={skillRows(lang).map(([, items]) => items).join(', ')}
+      creator={SITE_LABEL}
+      producer={SITE_LABEL}
+      language={lang === 'pt' ? 'pt-BR' : 'en'}
     >
       <Page size="A4" style={s.page}>
+        <Text style={s.name}>{cvData.name}</Text>
+        <Text style={s.title}>{title}</Text>
+        <Text style={s.contact}>{contactLine}</Text>
+        <Text style={s.contact}>{workMode}</Text>
+        <View style={s.rule} />
 
-        {/* ── HEADER ── */}
-        <View style={s.header}>
-          <View style={s.nameWrap}>
-            <Text style={s.name}>{name}</Text>
-          </View>
-          <View style={s.titleWrap}>
-            <Text style={s.titleText}>{loc(cvData.title, lang)}</Text>
-          </View>
-          <View style={s.headlineWrap}>
-            <Text style={s.headlineText}>{loc(cvData.headline, lang)}</Text>
-          </View>
-          <Text style={s.contactText}>{contactLine}</Text>
-        </View>
+        <Section title={l.summary}>
+          {pick(cvData.summary, lang).map((p) => <Text key={p} style={s.para}>{p}</Text>)}
+        </Section>
 
-        {/* ── SUMMARY ── */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>{l.summary}</Text>
-          {summary.map((p, i) => (
-            <Text key={i} style={s.paragraph}>{p}</Text>
-          ))}
-        </View>
-
-        {/* ── SKILLS ── */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>{l.skills}</Text>
-          {/* Row 1: Languages | Databases */}
-          <View style={s.skillRow}>
-            <View style={s.skillColLeft}>
-              <Text style={s.skillCatTitle}>{l.langSkills}</Text>
-              <Text style={s.skillLine}>{skills.languages.join(', ')}</Text>
-            </View>
-            <View style={s.skillColRight}>
-              <Text style={s.skillCatTitle}>{l.databases}</Text>
-              <Text style={s.skillLine}>{skills.databases.join(', ')}</Text>
-            </View>
-          </View>
-          {/* Row 2: Frameworks | DevOps */}
-          <View style={s.skillRow}>
-            <View style={s.skillColLeft}>
-              <Text style={s.skillCatTitle}>{l.frameworks}</Text>
-              <Text style={s.skillLine}>{skills.frameworks.join(', ')}</Text>
-            </View>
-            <View style={s.skillColRight}>
-              <Text style={s.skillCatTitle}>{l.devops}</Text>
-              <Text style={s.skillLine}>{skills.devops.join(', ')}</Text>
-            </View>
-          </View>
-          {/* Row 3: Architecture & Practices (full width) */}
-          {practices.length > 0 && (
-            <View style={s.skillFullRow}>
-              <Text style={s.skillCatTitle}>{l.practices}</Text>
-              <Text style={s.skillLine}>{practices.join(', ')}</Text>
-            </View>
-          )}
-        </View>
-
-        {/* ── EXPERIENCE ── */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>{l.experience}</Text>
-          {experience.map((exp, i) => {
-            const role       = loc(exp.role, lang);
-            const highlights = locArr(exp.highlights, lang);
-            return (
-              <View key={i} style={s.expBlock} wrap={false}>
-                <View style={s.expHeaderRow}>
-                  <Text style={s.expRole}>{role}</Text>
-                  <Text style={s.expPeriod}>{locPeriod(exp.period, lang)}</Text>
-                </View>
-                <Text style={s.expCompany}>
-                  {exp.company}{exp.type ? ` — ${loc(exp.type, lang)}` : ''}
-                </Text>
-                {highlights.map((line, j) => (
-                  <View key={j} style={s.expBullet}>
-                    <Text style={s.expBulletDot}>{'\u2022'}</Text>
-                    <Text style={s.expBulletText}>{line}</Text>
-                  </View>
-                ))}
-              </View>
-            );
-          })}
-        </View>
-
-        {/* ── KEY PROJECTS ── */}
-        {projects.length > 0 && (
-          <View style={s.section}>
-            <Text style={s.sectionTitle}>{l.projects}</Text>
-            {projects.map((proj, i) => {
-              const desc = projDescs[lang]?.[proj.slug] || projDescs.en?.[proj.slug] || '';
-              return (
-                <View key={i} style={s.projBlock} wrap={false}>
-                  <View style={s.projHeaderRow}>
-                    <Text style={s.projTitle}>{proj.title}</Text>
-                    {proj.demoLink && (
-                      <Link src={proj.demoLink} style={s.projLink}>
-                        {proj.demoLink.replace(/^https?:\/\//, '')}
-                      </Link>
-                    )}
-                  </View>
-                  <Text style={s.projTech}>{proj.technologies.join(' \u00b7 ')}</Text>
-                  {desc ? <Text style={s.projDesc}>{desc}</Text> : null}
-                </View>
-              );
-            })}
-          </View>
-        )}
-
-        {/* ── LANGUAGES ── */}
-        {cvData.languages && cvData.languages.length > 0 && (
-          <View style={s.section}>
-            <Text style={s.sectionTitle}>{l.spokenLangs}</Text>
-            <Text style={s.skillLine}>
-              {cvData.languages.map((lg) =>
-                `${loc(lg.lang, lang)} (${loc(lg.level, lang)})`
-              ).join('  •  ')}
+        <Section title={l.skills}>
+          {skillRows(lang).map(([label, items]) => (
+            <Text key={label} style={s.skill}>
+              <Text style={s.bold}>{label}: </Text>{items}
             </Text>
-          </View>
-        )}
+          ))}
+          <Text style={s.skill}>
+            <Text style={s.bold}>{l.languages}: </Text>
+            {cvData.languages.map((lg) => `${pick(lg.lang, lang)} (${pick(lg.level, lang).toLowerCase()})`).join(', ')}
+          </Text>
+        </Section>
 
-        {/* ── EDUCATION ── */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>{l.education}</Text>
-          {education.map((item, i) => (
-            <View key={i} style={s.eduBlock}>
-              <View style={s.eduHeaderRow}>
-                <Text style={s.eduDegree}>{loc(item.degree, lang)}</Text>
-                <Text style={s.eduPeriod}>{item.period}</Text>
-              </View>
-              <Text style={s.eduInstitution}>{item.institution}</Text>
+        <Section title={l.experience}>
+          {cvData.experience.map((exp) => (
+            <View key={exp.slug} style={s.job}>
+              <Text style={s.jobHead} minPresenceAhead={60}>{pick(exp.company, lang)}</Text>
+              <Text style={s.jobMeta}>{pick(exp.role, lang)}  |  {periodLabel(exp, lang)}</Text>
+              {pick(exp.highlights, lang).map((h) => <Bullet key={h}>{h}</Bullet>)}
             </View>
           ))}
-        </View>
+        </Section>
 
-        {/* ── FOOTER ── */}
-        <View style={s.footer} fixed>
-          <Text>{l.generated}</Text>
-          <Link src={contact.website} style={s.footerLink}>
-            {contact.website.replace('https://', '')}
-          </Link>
-        </View>
+        <Section title={l.projects}>
+          {sideProjects().map((p) => (
+            <View key={p.slug} style={s.job} wrap={false}>
+              <Text style={s.jobHead}>{p.title}</Text>
+              <Text style={s.jobMeta}>
+                <Link src={p.demoLink} style={s.link}>{p.demoLink.replace(/^https?:\/\//, '')}</Link>
+                {'  |  '}{p.technologies.map((t) => t.name).join(', ')}
+              </Text>
+              <Bullet>{copy.projectData[p.slug].summary}</Bullet>
+            </View>
+          ))}
+        </Section>
+
+        <Section title={l.education}>
+          {cvData.education.map((e) => (
+            <View key={e.institution} style={s.job}>
+              <Text style={s.jobHead}>{e.institution}</Text>
+              <Text style={s.jobMeta}>{pick(e.degree, lang)}  |  {periodLabel(e, lang)}  |  {pick(e.status, lang)}</Text>
+            </View>
+          ))}
+        </Section>
 
       </Page>
     </Document>

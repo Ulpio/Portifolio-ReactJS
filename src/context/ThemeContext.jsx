@@ -1,47 +1,50 @@
-import { createContext, useState, useEffect, useContext} from 'react'
+import { createContext, useState, useEffect, useContext } from 'react';
 
-const ThemeContext = createContext()
+const ThemeContext = createContext();
+// 'theme' was written on every visit by the old site, so it is not a real
+// choice; only 'theme-choice' (set by the toggle) pins the theme.
+const STORAGE_KEY = 'theme-choice';
+const isBrowser = typeof window !== 'undefined';
+if (isBrowser) localStorage.removeItem('theme');
+const media = () => window.matchMedia('(prefers-color-scheme: dark)');
 
-export function useTheme(){
-    return useContext(ThemeContext)
+export function useTheme() {
+  return useContext(ThemeContext);
 }
 
 export function ThemeProvider({ children }) {
-  // Estado para armazenar o tema atual
   const [darkMode, setDarkMode] = useState(() => {
-    // Tentar obter o tema salvo do localStorage
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme === 'dark';
-    }
-    
-    // Se não existir tema salvo, usar preferência do sistema
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (!isBrowser) return false;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? saved === 'dark' : media().matches;
   });
 
-  // Alternar entre temas
+  // Only an explicit click pins the theme; until then follow the OS.
   const toggleTheme = () => {
-    setDarkMode(prevMode => !prevMode);
+    setDarkMode((prev) => {
+      const next = !prev;
+      localStorage.setItem(STORAGE_KEY, next ? 'dark' : 'light');
+      return next;
+    });
   };
 
-  // Efeito para aplicar o tema ao documento
   useEffect(() => {
-    // Atualizar a classe no elemento HTML
-    document.documentElement.classList.remove('light-theme', 'dark-theme');
-    document.documentElement.classList.add(darkMode ? 'dark-theme' : 'light-theme');
-    
-    // Salvar no localStorage
-    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+    const mq = media();
+    const onChange = (e) => {
+      if (!localStorage.getItem(STORAGE_KEY)) setDarkMode(e.matches);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('light-theme', 'dark-theme');
+    root.classList.add(darkMode ? 'dark-theme' : 'light-theme');
   }, [darkMode]);
 
-  // Valores disponibilizados pelo contexto
-  const value = {
-    darkMode,
-    toggleTheme
-  };
-
   return (
-    <ThemeContext.Provider value={value}>
+    <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -2,30 +2,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  color: var(--text-secondary);
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+  transition: color var(--ease);
 }
 
 .theme-toggle:hover {
-  color: var(--accent-blue);
-  border-color: var(--accent-blue);
-}
-
-.theme-toggle svg {
-  transition: transform var(--transition-base);
-}
-
-.theme-toggle:hover svg {
-  transform: rotate(15deg);
-}
-
-.theme-toggle:active {
-  transform: scale(0.95);
+  color: var(--text);
 }

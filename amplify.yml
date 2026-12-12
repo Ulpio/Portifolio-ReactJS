@@ -1,0 +1,18 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 20 && nvm use 20 || node -v
+        - npm ci
+    build:
+      commands:
+        # vite build + SSR build + prerender (pages, CV PDFs, resume.txt, llms.txt, sitemap)
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
