@@ -3,10 +3,10 @@
 // page, then writes the CV PDFs, a plain-text resume and llms.txt, all from
 // src/data/cvData.js, so the site, the CV and machine readers stay in sync.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const root = path.resolve(import.meta.dirname, '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const { SITE_URL: SITE, renderPage, renderCVs, buildJsonLd, buildResumeText, buildLlmsTxt } = await import(
   pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href
