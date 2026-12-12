@@ -13,7 +13,8 @@ i18n
       en: { translation: en },
       'pt-BR': { translation: ptBR },
     },
-    fallbackLng: 'en',
+    fallbackLng: { pt: ['pt-BR'], 'pt-PT': ['pt-BR'], default: ['en'] },
+    supportedLngs: ['en', 'pt-BR', 'pt', 'pt-PT'],
     interpolation: {
       escapeValue: false,
     },

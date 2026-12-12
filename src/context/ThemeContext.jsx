@@ -1,7 +1,10 @@
 import { createContext, useState, useEffect, useContext } from 'react';
 
 const ThemeContext = createContext();
-const STORAGE_KEY = 'theme';
+// 'theme' was written on every visit by the old site, so it is not a real
+// choice; only 'theme-choice' (set by the toggle) pins the theme.
+const STORAGE_KEY = 'theme-choice';
+localStorage.removeItem('theme');
 const media = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 export function useTheme() {

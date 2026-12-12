@@ -44,6 +44,16 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/icon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icon.png" />
 
+    <script>
+      (function () {
+        try {
+          var c = localStorage.getItem('theme-choice');
+          var dark = c ? c === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.add(dark ? 'dark-theme' : 'light-theme');
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
