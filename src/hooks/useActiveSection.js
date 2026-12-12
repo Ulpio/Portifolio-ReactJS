@@ -1,22 +1,24 @@
 import { useEffect, useState } from 'react';
 
+// Marks a section active when it crosses a thin band near the top of the
+// viewport, so sections taller than the screen still register.
 export function useActiveSection(sectionIds) {
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const observers = sectionIds.map((id) => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-30% 0px -65% 0px' }
+    );
+    sectionIds.forEach((id) => {
       const el = document.getElementById(id);
-      if (!el) return null;
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(id);
-        },
-        { threshold: 0.3 }
-      );
-      obs.observe(el);
-      return obs;
+      if (el) obs.observe(el);
     });
-    return () => observers.forEach((obs) => obs?.disconnect());
+    return () => obs.disconnect();
   }, [sectionIds]);
 
   return activeSection;

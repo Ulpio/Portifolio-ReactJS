@@ -1,7 +1,6 @@
 {
   "nav": {
     "about": "Sobre",
-    "skills": "Skills",
     "projects": "Projetos",
     "experience": "Experiência",
     "contact": "Contato",
@@ -217,10 +216,11 @@
   },
   "a11y": {
     "skipToContent": "Pular para o conteúdo principal",
-    "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu",
+    "openMenu": "Menu",
+    "closeMenu": "Fechar",
     "switchToLight": "Mudar para modo claro",
-    "switchToDark": "Mudar para modo escuro"
+    "switchToDark": "Mudar para modo escuro",
+    "mainNav": "Navegação principal"
   },
   "seo": {
     "title": "Ulpio Netto – Desenvolvedor Backend | Go & Java | Engenheiro de Software",
