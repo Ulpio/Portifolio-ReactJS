@@ -1,7 +1,6 @@
 export const projects = [
   {
     slug: 'nio',
-    cover: '/projects/nio.webp',
     year: '2026',
     title: 'Nio',
     technologies: [
@@ -21,11 +20,9 @@ export const projects = [
       { name: 'SQLC', badge: 'sqlc-badge' },
     ],
     demoLink: '#',
-    imageUrl: 'img-registartt.png',
   },
   {
     slug: 'vergo',
-    cover: '/projects/vergo.webp',
     year: '2025',
     title: 'Vergo',
     technologies: [
@@ -38,12 +35,10 @@ export const projects = [
       { name: 'GitHub Actions', badge: 'github-actions-badge' },
     ],
     demoLink: 'https://github.com/Ulpio/vergo',
-    imageUrl: 'Vergo.png',
     external: true,
   },
   {
     slug: 'oxetech',
-    cover: '/projects/oxetech.webp',
     year: '2022–2025',
     title: 'OxeTech',
     technologies: [
@@ -52,7 +47,6 @@ export const projects = [
       { name: 'PostgreSQL', badge: 'postgres-badge' },
     ],
     demoLink: 'https://oxetech.al.gov.br',
-    imageUrl: 'oxetechlab.png',
     external: true,
   },
   {
@@ -67,11 +61,9 @@ export const projects = [
       { name: 'AWS EC2', badge: 'ec2-badge' },
     ],
     demoLink: '#',
-    imageUrl: 'guIA.png',
   },
   {
     slug: 'yes',
-    cover: '/projects/yes.webp',
     year: '2025–2026',
     title: 'Yes Technology',
     technologies: [
@@ -84,13 +76,11 @@ export const projects = [
       { name: 'Terraform', badge: 'terraform-badge' },
     ],
     demoLink: 'https://yes.technology/pt-BR',
-    imageUrl: 'yes-technology.jpg',
     external: true,
   },
   {
     slug: 'sonoria',
     year: '2026',
-    cover: '/projects/sonoria.webp',
     title: 'SonorIA',
     technologies: [
       { name: 'Node.js', badge: 'node-badge' },
@@ -101,7 +91,6 @@ export const projects = [
       { name: 'PostgreSQL', badge: 'postgres-badge' },
     ],
     demoLink: 'https://sonoria.com.br',
-    imageUrl: 'Sonoria.png',
     external: true,
   },
 ];
