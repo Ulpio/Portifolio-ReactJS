@@ -1,63 +1,20 @@
-:root {
-  --transition-theme: 0.3s ease;
-}
-
-/* Light theme */
+/* Color tokens. :root mirrors the light theme so the first paint is correct
+   before ThemeContext sets a class on <html>. */
+:root,
 .light-theme {
-  --bg-primary: #ffffff;
-  --bg-surface: #f8f9fa;
-  --bg-surface-hover: #e9ecef;
-  --bg-surface-alt: #f1f3f5;
-  --border-color: #dee2e6;
-  --text-primary: #212529;
-  --text-secondary: #495057;
-  --accent-blue: #2563eb;
-  --accent-blue-hover: #1d4ed8;
-  --accent-blue-bg: rgba(37, 99, 235, 0.08);
-  --accent-blue-border: rgba(37, 99, 235, 0.2);
-  --accent-green: #15803d;
-  --accent-green-bg: rgba(21, 128, 61, 0.1);
-  --accent-green-border: rgba(21, 128, 61, 0.25);
-  --accent-red: #dc2626;
-  --accent-orange: #d97706;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
-  --shadow-glow-blue: 0 0 20px rgba(37, 99, 235, 0.1);
+  --bg: #f7f5f0;
+  --text: #1a1917;
+  --text-muted: #5c5850;
+  --line: #dedad2;
+  --accent: #b4471f;
+  color-scheme: light;
 }
 
-/* Dark theme (default) */
 .dark-theme {
-  --bg-primary: #0d1117;
-  --bg-surface: #161b22;
-  --bg-surface-hover: #21262d;
-  --bg-surface-alt: #0d1117;
-  --border-color: #30363d;
-  --text-primary: #e6edf3;
-  --text-secondary: #8b949e;
-  --accent-blue: #58a6ff;
-  --accent-blue-hover: #79c0ff;
-  --accent-blue-bg: rgba(88, 166, 255, 0.08);
-  --accent-blue-border: rgba(88, 166, 255, 0.2);
-  --accent-green: #39d353;
-  --accent-green-bg: rgba(57, 211, 83, 0.1);
-  --accent-green-border: rgba(57, 211, 83, 0.25);
-  --accent-red: #f85149;
-  --accent-orange: #f59e0b;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
-  --shadow-glow-blue: 0 0 20px rgba(88, 166, 255, 0.15);
-}
-
-/* Smooth theme transitions */
-body,
-.card,
-.btn,
-input,
-textarea {
-  transition: background-color var(--transition-theme),
-              color var(--transition-theme),
-              border-color var(--transition-theme),
-              box-shadow var(--transition-theme);
+  --bg: #151413;
+  --text: #ece8e1;
+  --text-muted: #9a958c;
+  --line: #2c2a27;
+  --accent: #e07a4f;
+  color-scheme: dark;
 }
