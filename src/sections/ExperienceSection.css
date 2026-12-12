@@ -1,53 +1,102 @@
-.xp__item {
+.xp {
   display: grid;
-  gap: 0.5rem;
-  padding: 2rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.xp__item:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.xp__period {
-  padding-top: 0.35rem;
-}
-
-.xp__company {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.6rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.xp__role {
-  margin-bottom: 1rem;
-}
-
-.xp__highlights {
-  display: grid;
-  gap: 0.6rem;
-  max-width: 68ch;
-  margin-bottom: 1rem;
-}
-
-.xp__highlights li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-
-.xp__highlights li::before {
-  content: '–';
-  position: absolute;
-  left: 0;
-  color: var(--text-muted);
+  gap: 3rem 2rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
 @media (min-width: 640px) {
-  .xp__item {
-    grid-template-columns: 8.5rem 1fr;
-    gap: 1.5rem;
+  .xp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (min-width: 1000px) {
+  .xp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.xp__item {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--line);
+}
+
+.xp__num {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.xp__mark {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+
+.xp__mark img {
+  width: auto;
+  max-width: 200px;
+  max-height: 60px;
+  object-fit: contain;
+  filter: var(--logo-filter);
+}
+
+.xp__wordmark {
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.xp__company {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.xp__current {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 0.3em;
+}
+
+.xp__role {
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.xp__period,
+.xp__stack {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.xp__period {
+  margin-top: 0.25rem;
+}
+
+.xp__summary {
+  margin-top: 0.75rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.xp__stack {
+  margin-top: auto;
+  padding-top: 0.9rem;
 }

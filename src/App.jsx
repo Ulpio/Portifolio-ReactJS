@@ -9,7 +9,6 @@ import Footer from './components/layout/Footer';
 import HeroSection from './sections/HeroSection';
 import AboutSection from './sections/AboutSection';
 import ExperienceSection from './sections/ExperienceSection';
-import ProjectsSection from './sections/ProjectsSection';
 
 function AppContent() {
   const { t, i18n } = useTranslation();
@@ -32,9 +31,8 @@ function AppContent() {
       <Header />
       <main id="main-content">
         <HeroSection />
-        <AboutSection />
         <ExperienceSection />
-        <ProjectsSection />
+        <AboutSection />
       </main>
       <Footer />
     </>

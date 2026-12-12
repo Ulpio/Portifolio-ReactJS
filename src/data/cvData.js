@@ -2,6 +2,9 @@
  * Single source for the site's Experience section, the CV PDF, the plain-text
  * resume, JSON-LD and llms.txt (see src/data/profile.js).
  *
+ * `summary` is the one-line result shown on the site; `logo` is a
+ * single-color mark in public/logos (null: the name is set as a wordmark).
+ *
  * Dates: `start`/`end` are ISO (YYYY or YYYY-MM); `end: null` means current.
  * Use periodLabel() to display them.
  */
@@ -71,6 +74,8 @@ export const cvData = {
   experience: [
     {
       slug: 'nio',
+      logo: '/logos/nio.webp',
+      summary: { en: 'Java microservices.', pt: 'Microsserviços Java.' },
       company: 'Nio',
       start: '2026-07',
       end: null,
@@ -83,6 +88,8 @@ export const cvData = {
     },
     {
       slug: 'sonoria',
+      logo: '/logos/sonoria.webp',
+      summary: { en: 'Delivered the MVP of an AI tool for hearing exams, coordinating AI, frontend, backend and research.', pt: 'Entrega do MVP de IA para exames auditivos, coordenando IA, frontend, backend e pesquisa.' },
       company: 'SonorIA',
       start: '2026-02',
       end: '2026-12',
@@ -101,6 +108,8 @@ export const cvData = {
     },
     {
       slug: 'yes',
+      logo: '/logos/yes.webp',
+      summary: { en: 'LGPD privacy with 100% of sensitive-data access audited; asynchronous reports over SQS.', pt: 'Privacidade LGPD com 100% dos acessos sensíveis auditados; relatórios assíncronos via SQS.' },
       company: 'Yes Technology',
       start: '2025-09',
       end: '2026-06',
@@ -125,6 +134,8 @@ export const cvData = {
     },
     {
       slug: 'guia',
+      logo: '/logos/guia.webp',
+      summary: { en: 'Backend for the MVP of an AI travel-itinerary platform, in Go and Java.', pt: 'Backend do MVP de roteiros de viagem com IA, em Go e Java.' },
       company: 'guIA Travel Hub',
       start: '2025-06',
       end: '2025-10',
@@ -147,6 +158,8 @@ export const cvData = {
     },
     {
       slug: 'registartt',
+      logo: null,
+      summary: { en: 'Built the platform backend from scratch in Go, with Gin and SQLC.', pt: 'Backend da plataforma do zero em Go, com Gin e SQLC.' },
       company: 'Registartt',
       start: '2024-10',
       end: '2025-03',
@@ -167,6 +180,8 @@ export const cvData = {
     },
     {
       slug: 'oxetech',
+      logo: '/logos/oxetech.webp',
+      summary: { en: 'Led the 4-person team that moved the API to Go, serving 20,000+ users.', pt: 'Liderei o time de 4 pessoas que levou a API para Go, com 20 mil+ usuários.' },
       company: { en: 'OxeTech (State Government of Alagoas)', pt: 'OxeTech (Governo de Alagoas)' },
       start: '2022-03',
       end: '2025-09',

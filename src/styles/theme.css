@@ -1,57 +1,58 @@
 /* Color tokens. :root mirrors the light theme so the first paint is correct
-   before ThemeContext sets a class on <html>. */
+   before ThemeContext sets a class on <html>.
+   Flag green: #00843d on light grounds (white text on it passes 4.5:1),
+   #009c3b on dark grounds. Small green text uses --accent-text. */
 :root,
 .light-theme {
-  --bg: #f7f5f0;
-  --text: #1a1917;
-  --text-muted: #5c5850;
-  --line: #dedad2;
-  --accent: #b4471f;
+  --bg: #f3f2ee;
+  --surface: #ffffff;
+  --text: #111111;
+  --text-muted: #55534e;
+  --line: #111111;
+  --line-soft: #cfccc4;
+  --accent: #00843d;
+  --accent-text: #006b32;
+  --on-accent: #ffffff;
+  --logo-filter: none;
   color-scheme: light;
 }
 
 .dark-theme {
-  --bg: #151413;
-  --text: #ece8e1;
-  --text-muted: #9a958c;
-  --line: #2c2a27;
-  --accent: #e07a4f;
+  --bg: #101010;
+  --surface: #181818;
+  --text: #f3f2ee;
+  --text-muted: #a3a19a;
+  --line: #f3f2ee;
+  --line-soft: #2e2e2c;
+  --accent: #009c3b;
+  --accent-text: #2fbf6a;
+  --on-accent: #ffffff;
+  --logo-filter: invert(1);
   color-scheme: dark;
 }
 
-/* Inverse band: a section painted with the opposite theme's tokens. */
-.light-theme .inverse,
-:root:not(.dark-theme) .inverse {
-  --bg: #1a1917;
-  --text: #ece8e1;
-  --text-muted: #a39e94;
-  --line: #34312d;
-  --accent: #e07a4f;
+/* Hero band: flag green in both themes, near-black name, white copy. */
+.hero-band {
+  --band: #00843d;
+  --band-ink: #111111;
+  --band-text: #ffffff;
+  background: var(--band);
+  color: var(--band-text);
 }
 
-.dark-theme .inverse {
-  --bg: #efebe3;
-  --text: #1a1917;
-  --text-muted: #57534b;
-  --line: #d6d1c7;
-  --accent: #a8401b;
-}
-
-/* Contact block: solid accent field, light text in both themes. */
-.accent-block {
-  --bg: #9a3c1a;
-  --text: #f7f5f0;
-  --text-muted: rgba(247, 245, 240, 0.78);
-  --line: rgba(247, 245, 240, 0.28);
-  --accent: #f7f5f0;
-}
-
-.dark-theme .accent-block {
-  --bg: #84331a;
-}
-
-.inverse,
-.accent-block {
+/* Ink block (contact): near-black in both themes. */
+.ink-block {
+  --bg: #111111;
+  --text: #f3f2ee;
+  --text-muted: #a3a19a;
+  --line: #f3f2ee;
+  --line-soft: #333331;
+  --accent-text: #2fbf6a;
   background: var(--bg);
   color: var(--text);
+}
+
+.dark-theme .ink-block {
+  --bg: #0a0a0a;
+  border-top: 1px solid #2e2e2c;
 }

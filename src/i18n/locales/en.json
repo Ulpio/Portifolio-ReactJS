@@ -1,66 +1,40 @@
 {
   "nav": {
     "about": "About",
-    "projects": "Projects",
     "experience": "Experience",
     "contact": "Contact",
     "backToTop": "Ulpio Netto - back to top"
   },
   "hero": {
     "downloadCV": "Download CV ↓",
-    "lede": "I build Go and Java backends that hold up in production: APIs, legacy migrations, and infrastructure on AWS.",
+    "lede": "Backend software engineer. Go, Java, queues and Kubernetes on AWS.",
     "meta": "Maceió, Brazil · remote, hybrid or on-site · open to relocation",
-    "email": "Email"
+    "since": {
+      "label": "backend in production",
+      "word": "since",
+      "sr": "Backend in production since 2022: Go, Java and AWS."
+    }
   },
   "about": {
     "title": "About",
-    "p1": "I have worked as a software engineer since 2022, almost always on the server side. Today I am on the conversational team at Nio, working on Java microservices.",
+    "p1": "I have worked as a software engineer since 2022, almost always on the server side. Today I am at Nio, working on Java microservices.",
     "p2": "Before that I built enterprise systems in Go on AWS at Yes Technology: field-level data privacy under Brazil's LGPD, queue-driven report generation, and Kubernetes deployments managed with Terraform and ArgoCD. I have also led two teams: OxeTech's backend team and the multidisciplinary team behind the SonorIA MVP.",
     "tools": {
       "languages": "Languages",
       "frameworks": "Frameworks",
       "databases": "Data",
       "infra": "Infra",
-      "spoken": "Spoken"
-    },
-    "figures": [
-      {
-        "value": "200→60 ms",
-        "label": "average API response time at OxeTech after the Go migration I led"
-      },
-      {
-        "value": "20k+",
-        "label": "registered users on OxeTech, about 1,500 visits a day"
-      },
-      {
-        "value": "100%",
-        "label": "of sensitive-data access audited by the LGPD system I built at Yes"
-      }
-    ]
-  },
-  "projects": {
-    "title": "Projects",
-    "newTab": "(opens in a new tab)"
-  },
-  "projectData": {
-    "nio": {
-      "summary": "Brazilian fiber internet provider (formerly Oi Fibra). I am on the conversational team, building Java microservices."
-    },
-    "vergo": {
-      "summary": "Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing."
-    },
-    "oxetech": {
-      "summary": "Alagoas state tech-education platform; its API was migrated from JavaScript to Go."
-    },
-    "yes": {
-      "summary": "Low-code enterprise platform with a BPMN engine and a distributed Go backend on AWS."
-    },
-    "sonoria": {
-      "summary": "Web platform that uses AI to analyze auditory electrophysiology exams."
+      "spoken": "Spoken",
+      "openSource": "Open source"
     }
   },
+  "projects": {
+    "newTab": "(opens in a new tab)"
+  },
   "experience": {
-    "title": "Experience"
+    "title": "Experience",
+    "span": "2022 → today",
+    "current": "Current"
   },
   "footer": {
     "cta": "Let's talk.",
@@ -80,5 +54,22 @@
   "seo": {
     "title": "Ulpio Netto – Backend Software Engineer (Go, Java, AWS)",
     "description": "Ulpio Netto, Backend Software Engineer working since 2022 with Go, Java, REST APIs, microservices, Docker, Kubernetes and AWS. Resume, experience and projects."
+  },
+  "projectData": {
+    "nio": {
+      "summary": "Brazilian fiber internet provider (formerly Oi Fibra). I am on the conversational team, building Java microservices."
+    },
+    "vergo": {
+      "summary": "Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing."
+    },
+    "oxetech": {
+      "summary": "Alagoas state tech-education platform; its API was migrated from JavaScript to Go."
+    },
+    "yes": {
+      "summary": "Low-code enterprise platform with a BPMN engine and a distributed Go backend on AWS."
+    },
+    "sonoria": {
+      "summary": "Web platform that uses AI to analyze auditory electrophysiology exams."
+    }
   }
 }

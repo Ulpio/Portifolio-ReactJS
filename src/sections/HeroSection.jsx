@@ -8,17 +8,32 @@ function HeroSection() {
   const { email, github, linkedin } = cvData.contact;
 
   return (
-    <section id="top" className="hero container" aria-labelledby="hero-name">
-      <h1 id="hero-name" className="hero__name">Ulpio Netto</h1>
-      <p className="hero__lede">{t('hero.lede')}</p>
-      <p className="hero__meta muted">{t('hero.meta')}</p>
+    <section id="top" className="hero hero-band" aria-labelledby="hero-name">
+      <div className="hero__inner container">
+        <h1 id="hero-name" className="hero__name">Ulpio<br />Netto</h1>
+        <p className="hero__lede">{t('hero.lede')}</p>
+        <p className="sr-only">{t('hero.since.sr')}</p>
 
-      <ul className="hero__links">
-        <li><a className="link" href={`mailto:${email}`}>{t('hero.email')}</a></li>
-        <li><a className="link" href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-        <li><a className="link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-        <li><a className="link" href={cvHref(i18n.language)} download>{t('hero.downloadCV')}</a></li>
-      </ul>
+        <div className="hero__actions">
+          <a className="btn btn--light" href={cvHref(i18n.language)} download>{t('hero.downloadCV')}</a>
+          <a className="btn btn--outline" href={`mailto:${email}`}>{email}</a>
+        </div>
+
+        <div className="hero__since" aria-hidden="true">
+          <span className="hero__since-label">{t('hero.since.label')}</span>
+          <span className="hero__since-word">{t('hero.since.word')}</span>
+          <span className="hero__since-year">2022</span>
+          <span className="hero__since-caption">Go · Java · AWS</span>
+        </div>
+
+        <ul className="hero__meta">
+          <li>{t('hero.meta')}</li>
+          <li className="hero__social">
+            <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </li>
+        </ul>
+      </div>
     </section>
   );
 }
