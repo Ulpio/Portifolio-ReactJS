@@ -1,9 +1,6 @@
-import { projects } from './projects.js';
-
 /**
- * CV data centralised for PDF generation.
- * All text-heavy fields use i18n keys resolved at render time.
- * Only structural / language-independent data lives here.
+ * Single source for the CV PDF, the plain-text resume, JSON-LD and llms.txt
+ * (see src/data/profile.js). The site's copy for roles lives in i18n.
  */
 
 export const cvData = {
@@ -21,8 +18,8 @@ export const cvData = {
   },
 
   title: {
-    en: 'Backend Developer | Software Engineer',
-    pt: 'Desenvolvedor Backend | Engenheiro de Software',
+    en: 'Backend Software Engineer',
+    pt: 'Engenheiro de Software Backend',
   },
 
   headline: {
@@ -70,8 +67,8 @@ export const cvData = {
       company: 'Yes Technology',
       period: '2025 – 2026',
       role: {
-        en: 'Backend Developer | Software Engineer',
-        pt: 'Desenvolvedor Backend | Engenheiro de Software',
+        en: 'Backend Software Engineer',
+        pt: 'Engenheiro de Software Backend',
       },
       highlights: {
         en: [
@@ -94,11 +91,11 @@ export const cvData = {
       slug: 'guia',
       stack: 'Go · Java · PostgreSQL · AWS EC2 · S3',
       company: 'guIA Travel Hub',
-      type: { en: 'Freelance', pt: 'Freelance' },
+      type: { en: 'Contract', pt: 'Contrato' },
       period: '2025',
       role: {
-        en: 'Freelance Backend Developer',
-        pt: 'Desenvolvedor Backend Freelance',
+        en: 'Backend Developer (Contract)',
+        pt: 'Desenvolvedor Backend (Contrato)',
       },
       highlights: {
         en: [
@@ -116,36 +113,13 @@ export const cvData = {
       },
     },
     {
-      slug: 'vergo',
-      stack: 'Go · PostgreSQL · SQLC · Stripe · S3 · GitHub Actions',
-      company: 'Vergo',
-      type: { en: 'Personal Project', pt: 'Projeto Pessoal' },
-      period: '2025',
-      role: {
-        en: 'Creator & Lead Developer',
-        pt: 'Criador & Desenvolvedor Líder',
-      },
-      highlights: {
-        en: [
-          'Created a production-grade SaaS foundation in Go featuring multi-tenancy, RBAC, JWT auth, and Stripe billing, designed as a reusable base for any SaaS product',
-          'Implemented secure file handling with AWS S3 presigned URLs and project CRUD with full audit logging',
-          'Engineered CI/CD with GitHub Actions, Dependabot, and CodeQL security scanning; open-sourced as a reference architecture',
-        ],
-        pt: [
-          'Criei uma base SaaS production-grade em Go com multi-tenancy, RBAC, auth JWT e billing Stripe, projetada como fundação reutilizável para qualquer produto SaaS',
-          'Implementei manipulação segura de arquivos com AWS S3 presigned URLs e CRUD de projetos com audit log completo',
-          'Configurei CI/CD com GitHub Actions, Dependabot para atualizações e CodeQL para análise de segurança',
-        ],
-      },
-    },
-    {
       slug: 'registartt',
       stack: 'Go · Gin · SQLC · PostgreSQL',
       company: 'Registartt',
       period: '2024 – 2025',
       role: {
-        en: 'Backend Developer | Software Engineer',
-        pt: 'Desenvolvedor Backend | Engenheiro de Software',
+        en: 'Backend Software Engineer',
+        pt: 'Engenheiro de Software Backend',
       },
       highlights: {
         en: [
@@ -166,8 +140,8 @@ export const cvData = {
       company: 'OxeTech (State Government of Alagoas)',
       period: '2021 – 2025',
       role: {
-        en: 'Backend Developer | Team Lead',
-        pt: 'Desenvolvedor Backend | Team Lead',
+        en: 'Backend Team Lead',
+        pt: 'Tech Lead de Backend',
       },
       highlights: {
         en: [
@@ -189,13 +163,7 @@ export const cvData = {
   languages: [
     { lang: { en: 'Portuguese', pt: 'Português' }, level: { en: 'Native', pt: 'Nativo' } },
     { lang: { en: 'English', pt: 'Inglês' }, level: { en: 'Fluent', pt: 'Fluente' } },
-    { lang: { en: 'Mandarin Chinese', pt: 'Mandarim' }, level: { en: 'Beginner (studying)', pt: 'Iniciante (estudando)' } },
+    { lang: { en: 'Mandarin Chinese', pt: 'Mandarim' }, level: { en: 'Beginner', pt: 'Iniciante' } },
   ],
 
-  projects: projects.map((p) => ({
-    title: p.title,
-    slug: p.slug,
-    technologies: p.technologies.map((t) => t.name),
-    demoLink: p.demoLink && p.demoLink !== '#' ? p.demoLink : null,
-  })),
 };

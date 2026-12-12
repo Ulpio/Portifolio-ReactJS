@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { cvData } from '../data/cvData';
-import { useCVDownload } from '../hooks/useCVDownload';
+import { cvHref } from '../data/cvFiles';
 import './HeroSection.css';
 
 function HeroSection() {
-  const { t } = useTranslation();
-  const cv = useCVDownload();
+  const { t, i18n } = useTranslation();
   const { email, github, linkedin } = cvData.contact;
 
   return (
@@ -18,11 +17,7 @@ function HeroSection() {
         <li><a className="link" href={`mailto:${email}`}>{t('hero.email')}</a></li>
         <li><a className="link" href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
         <li><a className="link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-        <li>
-          <button type="button" className="link" onClick={cv.download} disabled={cv.loading} aria-busy={cv.loading}>
-            {cv.loading ? t('hero.generatingCV') : t('hero.downloadCV')}
-          </button>
-        </li>
+        <li><a className="link" href={cvHref(i18n.language)} download>{t('hero.downloadCV')}</a></li>
       </ul>
     </section>
   );

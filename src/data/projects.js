@@ -1,7 +1,7 @@
 export const projects = [
   {
     slug: 'registartt',
-    title: 'Plataforma Registartt',
+    title: 'Registartt',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
       { name: 'PostgreSQL', badge: 'postgres-badge' },

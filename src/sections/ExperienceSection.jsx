@@ -14,7 +14,6 @@ function ExperienceSection() {
           {cvData.experience.map((exp) => {
             const role = t(`experience.roles.${exp.slug}.role`);
             const highlights = t(`experience.roles.${exp.slug}.highlights`, { returnObjects: true });
-            const typeKey = exp.type && (exp.type.en === 'Freelance' ? 'freelance' : 'personalProject');
 
             return (
               <li key={exp.slug} className="xp__item">
@@ -23,10 +22,7 @@ function ExperienceSection() {
                   <h3 className="xp__company">
                     {t(`experience.roles.${exp.slug}.company`, { defaultValue: exp.company })}
                   </h3>
-                  <p className="xp__role">
-                    {role}
-                    {typeKey && <span className="muted"> · {t(`experience.${typeKey}`)}</span>}
-                  </p>
+                  <p className="xp__role">{role}</p>
                   {Array.isArray(highlights) && (
                     <ul className="xp__highlights">
                       {highlights.map((h) => <li key={h}>{h}</li>)}

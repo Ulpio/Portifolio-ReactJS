@@ -8,7 +8,6 @@
   },
   "hero": {
     "downloadCV": "Download CV ↓",
-    "generatingCV": "Generating PDF…",
     "lede": "I build Go and Java backends that hold up in production: APIs, legacy migrations, and infrastructure on AWS.",
     "meta": "Brazil · open to opportunities",
     "email": "Email"
@@ -121,7 +120,7 @@
     "title": "Experience",
     "roles": {
       "yes": {
-        "role": "Backend Developer | Software Engineer",
+        "role": "Backend Software Engineer",
         "highlights": [
           "Designed and shipped a field-level privacy system (LGPD) that audits 100% of sensitive-data access, with a justified-access flow, masking, and an audit trail in Go, rolled out gradually behind a feature flag",
           "Built an asynchronous report-generation microservice in Go from scratch (PDF/XLS), processing hundreds of reports per month via AWS SQS/SNS, with S3 storage and a TypeScript CLI running on Kubernetes",
@@ -131,7 +130,7 @@
         ]
       },
       "guia": {
-        "role": "Freelance Backend Developer",
+        "role": "Backend Developer (Contract)",
         "highlights": [
           "Hired to architect and deliver the MVP backend in Go/Java for an AI-powered travel itinerary platform",
           "Built dynamic itinerary generation engine integrating external tourism APIs and AI recommendations",
@@ -139,16 +138,8 @@
           "Deployed on AWS EC2 with S3 for asset storage and automated CI/CD pipelines"
         ]
       },
-      "vergo": {
-        "role": "Creator & Lead Developer",
-        "highlights": [
-          "Created a production-grade SaaS foundation in Go featuring multi-tenancy, RBAC, JWT auth, and Stripe billing, designed as a reusable base for any SaaS product",
-          "Implemented secure file handling with AWS S3 presigned URLs and project CRUD with full audit logging",
-          "Engineered CI/CD with GitHub Actions, Dependabot, and CodeQL security scanning; open-sourced as a reference architecture"
-        ]
-      },
       "registartt": {
-        "role": "Backend Developer | Software Engineer",
+        "role": "Backend Software Engineer",
         "highlights": [
           "Built the platform backend from scratch in Go (Gin, SQLC), delivering a REST API with authentication and authorization",
           "Designed a distributed caching layer and asynchronous task processing to improve throughput",
@@ -156,7 +147,7 @@
         ]
       },
       "oxetech": {
-        "role": "Backend Developer | Team Lead",
+        "role": "Backend Team Lead",
         "highlights": [
           "Migrated a legacy JavaScript API to Go across 50+ endpoints, achieving up to 75% faster response times, as backend team lead",
           "Led the backend team, coordinating backend, frontend, and DevOps workflows",
@@ -165,9 +156,7 @@
         ],
         "company": "OxeTech (State Government of Alagoas)"
       }
-    },
-    "freelance": "Freelance",
-    "personalProject": "Personal Project"
+    }
   },
   "footer": {
     "cta": "Let's talk.",
@@ -185,7 +174,7 @@
     "mainNav": "Main navigation"
   },
   "seo": {
-    "title": "Ulpio Netto – Backend Developer | Go & Java | Software Engineer",
+    "title": "Ulpio Netto – Backend Software Engineer (Go, Java, AWS)",
     "description": "Portfolio of Ulpio Netto, Backend Developer with 5+ years of experience in Go, Java, REST APIs, microservices, Docker, Kubernetes, and AWS."
   }
 }

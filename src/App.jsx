@@ -21,8 +21,8 @@ function AppContent() {
         <html lang={lang} />
         <title>{t('seo.title')}</title>
         <meta name="description" content={t('seo.description')} />
-        <link rel="alternate" hrefLang="en" href="https://ulpionetto.dev/?lang=en" />
-        <link rel="alternate" hrefLang="pt-BR" href="https://ulpionetto.dev/?lang=pt-BR" />
+        <link rel="alternate" hrefLang="en" href="https://ulpionetto.dev/" />
+        <link rel="alternate" hrefLang="pt-BR" href="https://ulpionetto.dev/pt/" />
         <link rel="alternate" hrefLang="x-default" href="https://ulpionetto.dev/" />
       </Helmet>
 

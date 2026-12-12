@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cvData } from '../../data/cvData';
-import { useCVDownload } from '../../hooks/useCVDownload';
+import { cvHref } from '../../data/cvFiles';
 import './Footer.css';
 
 function CopyEmail({ email }) {
@@ -12,7 +12,7 @@ function CopyEmail({ email }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   // Clipboard API needs a secure context; without it, fall back to mailto.
-  if (!navigator.clipboard) return null;
+  if (typeof navigator === 'undefined' || !navigator.clipboard) return null;
 
   const copy = async () => {
     try {
@@ -33,8 +33,7 @@ function CopyEmail({ email }) {
 }
 
 function Footer() {
-  const { t } = useTranslation();
-  const cv = useCVDownload();
+  const { t, i18n } = useTranslation();
   const { email, github, linkedin, phone } = cvData.contact;
   const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}`;
   const year = new Date().getFullYear();
@@ -54,11 +53,7 @@ function Footer() {
           <li><a className="link" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>
           <li><a className="link" href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           <li><a className="link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-          <li>
-            <button type="button" className="link" onClick={cv.download} disabled={cv.loading} aria-busy={cv.loading}>
-              {cv.loading ? t('hero.generatingCV') : t('hero.downloadCV')}
-            </button>
-          </li>
+          <li><a className="link" href={cvHref(i18n.language)} download>{t('hero.downloadCV')}</a></li>
         </ul>
 
         <div className="footer__bottom muted">

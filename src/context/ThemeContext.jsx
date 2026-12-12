@@ -4,7 +4,8 @@ const ThemeContext = createContext();
 // 'theme' was written on every visit by the old site, so it is not a real
 // choice; only 'theme-choice' (set by the toggle) pins the theme.
 const STORAGE_KEY = 'theme-choice';
-localStorage.removeItem('theme');
+const isBrowser = typeof window !== 'undefined';
+if (isBrowser) localStorage.removeItem('theme');
 const media = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 export function useTheme() {
@@ -13,6 +14,7 @@ export function useTheme() {
 
 export function ThemeProvider({ children }) {
   const [darkMode, setDarkMode] = useState(() => {
+    if (!isBrowser) return false;
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? saved === 'dark' : media().matches;
   });
