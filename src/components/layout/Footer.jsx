@@ -40,7 +40,7 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="footer" aria-labelledby="contact-heading">
+    <footer id="contact" className="footer accent-block" aria-labelledby="contact-heading">
       <div className="container">
         <h2 id="contact-heading" className="footer__cta">{t('footer.cta')}</h2>
         <p className="footer__lede muted">{t('footer.lede')}</p>

@@ -13,6 +13,7 @@ export const projects = [
   },
   {
     slug: 'vergo',
+    cover: '/projects/vergo.webp',
     year: '2025',
     title: 'Vergo',
     technologies: [
@@ -30,6 +31,7 @@ export const projects = [
   },
   {
     slug: 'oxetech',
+    cover: '/projects/oxetech.webp',
     year: '2021–2025',
     title: 'OxeTech',
     technologies: [
@@ -57,6 +59,7 @@ export const projects = [
   },
   {
     slug: 'yes',
+    cover: '/projects/yes.webp',
     year: '2025–2026',
     title: 'Yes Technology',
     technologies: [
@@ -74,6 +77,7 @@ export const projects = [
   },
   {
     slug: 'sonoria',
+    cover: '/projects/sonoria.webp',
     title: 'SonorIA',
     technologies: [
       { name: 'Node.js', badge: 'node-badge' },

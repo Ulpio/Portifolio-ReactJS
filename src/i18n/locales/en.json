@@ -15,7 +15,7 @@
   },
   "about": {
     "title": "About",
-    "p1": "I have been a software engineer for 5+ years, almost always on the server side. At OxeTech I led the backend team and moved a JavaScript API to Go across 50+ endpoints, with responses up to 75% faster.",
+    "p1": "I have been a software engineer for more than five years, almost always on the server side. At OxeTech I led the backend team through the move of its API from JavaScript to Go.",
     "p2": "My recent work is enterprise systems in Go on AWS: field-level data privacy under Brazil's LGPD, queue-driven report generation, and Kubernetes deployments managed with Terraform and ArgoCD. On the side I maintain Vergo, an open-source SaaS foundation in Go.",
     "tools": {
       "languages": "Languages",
@@ -23,7 +23,21 @@
       "databases": "Data",
       "infra": "Infra",
       "spoken": "Spoken"
-    }
+    },
+    "figures": [
+      {
+        "value": "50+",
+        "label": "OxeTech endpoints rewritten from JavaScript to Go"
+      },
+      {
+        "value": "75%",
+        "label": "faster API responses after that migration"
+      },
+      {
+        "value": "100%",
+        "label": "of sensitive-data access audited by the LGPD system I built at Yes"
+      }
+    ]
   },
   "projects": {
     "title": "Projects",

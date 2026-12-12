@@ -6,7 +6,7 @@ function ExperienceSection() {
   const { t } = useTranslation();
 
   return (
-    <section id="experience" className="section" aria-labelledby="experience-heading">
+    <section id="experience" className="section inverse" aria-labelledby="experience-heading">
       <div className="container section__grid">
         <h2 id="experience-heading" className="section__title">{t('experience.title')}</h2>
 

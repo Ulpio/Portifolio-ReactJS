@@ -18,3 +18,40 @@
   --accent: #e07a4f;
   color-scheme: dark;
 }
+
+/* Inverse band: a section painted with the opposite theme's tokens. */
+.light-theme .inverse,
+:root:not(.dark-theme) .inverse {
+  --bg: #1a1917;
+  --text: #ece8e1;
+  --text-muted: #a39e94;
+  --line: #34312d;
+  --accent: #e07a4f;
+}
+
+.dark-theme .inverse {
+  --bg: #efebe3;
+  --text: #1a1917;
+  --text-muted: #57534b;
+  --line: #d6d1c7;
+  --accent: #a8401b;
+}
+
+/* Contact block: solid accent field, light text in both themes. */
+.accent-block {
+  --bg: #9a3c1a;
+  --text: #f7f5f0;
+  --text-muted: rgba(247, 245, 240, 0.78);
+  --line: rgba(247, 245, 240, 0.28);
+  --accent: #f7f5f0;
+}
+
+.dark-theme .accent-block {
+  --bg: #84331a;
+}
+
+.inverse,
+.accent-block {
+  background: var(--bg);
+  color: var(--text);
+}

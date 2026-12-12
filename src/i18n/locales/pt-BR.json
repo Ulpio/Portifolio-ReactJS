@@ -15,7 +15,7 @@
   },
   "about": {
     "title": "Sobre",
-    "p1": "Trabalho como engenheiro de software há mais de 5 anos, quase sempre do lado do servidor. No OxeTech, liderei o time de backend e migrei uma API de JavaScript para Go em mais de 50 endpoints, com respostas até 75% mais rápidas.",
+    "p1": "Trabalho como engenheiro de software há mais de cinco anos, quase sempre do lado do servidor. No OxeTech, liderei o time de backend na migração da API de JavaScript para Go.",
     "p2": "Nos projetos mais recentes, trabalhei com sistemas corporativos em Go na AWS: privacidade de dados por campo seguindo a LGPD, geração de relatórios orientada a filas e deploy em Kubernetes com Terraform e ArgoCD. Por fora, mantenho o Vergo, uma base SaaS open source em Go.",
     "tools": {
       "languages": "Linguagens",
@@ -23,7 +23,21 @@
       "databases": "Dados",
       "infra": "Infra",
       "spoken": "Idiomas"
-    }
+    },
+    "figures": [
+      {
+        "value": "50+",
+        "label": "endpoints do OxeTech reescritos de JavaScript para Go"
+      },
+      {
+        "value": "75%",
+        "label": "mais rápido nas respostas da API depois dessa migração"
+      },
+      {
+        "value": "100%",
+        "label": "dos acessos a dados sensíveis auditados pelo sistema LGPD que construí na Yes"
+      }
+    ]
   },
   "projects": {
     "title": "Projetos",

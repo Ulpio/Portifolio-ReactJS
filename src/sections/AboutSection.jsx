@@ -7,6 +7,7 @@ function AboutSection() {
   const lang = i18n.language?.startsWith('pt') ? 'pt' : 'en';
   const { skills, languages } = cvData;
 
+  const figures = t('about.figures', { returnObjects: true });
   const tools = [
     ['languages', skills.languages],
     ['frameworks', skills.frameworks],
@@ -25,6 +26,15 @@ function AboutSection() {
             <p>{t('about.p1')}</p>
             <p>{t('about.p2')}</p>
           </div>
+
+          <ul className="about__figures">
+            {Array.isArray(figures) && figures.map((f) => (
+              <li key={f.value}>
+                <span className="about__figure">{f.value}</span>
+                <span className="about__figure-label muted">{f.label}</span>
+              </li>
+            ))}
+          </ul>
 
           <dl className="about__tools">
             {tools.map(([key, items]) => (
