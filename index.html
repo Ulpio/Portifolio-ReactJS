@@ -1,57 +1,81 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Favicon - você pode substituir por um arquivo personalizado na pasta public -->
-    <link rel="icon" type="image/png" href="icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Meta tags para SEO -->
-    <meta name="description" content="Portfólio de Ulpio Netto, desenvolvedor backend especializado em Go, Java e sistemas distribuídos de alta performance." />
-    <meta name="keywords" content="golang, desenvolvedor backend, api, microservices, ulpio netto, java, postgresql, mongodb" />
-    <meta name="author" content="Ulpio Paulo de Miranda Netto" />
-    
-    <!-- Open Graph para compartilhamento em redes sociais -->
-    <meta property="og:title" content="Ulpio Netto | Desenvolvedor Backend" />
-    <meta property="og:description" content="Portfólio de Ulpio Netto, desenvolvedor backend especializado em Go, Java e sistemas distribuídos de alta performance." />
+
+    <!-- SEO Meta Tags -->
+    <title>Ulpio Netto – Backend Software Engineer (Go, Java, AWS)</title>
+    <meta name="description" content="Ulpio Netto, Backend Software Engineer working since 2022 with Go, Java, REST APIs, microservices, Docker, Kubernetes and AWS. Resume, experience and projects." />
+    <meta name="keywords" content="Ulpio Netto, backend developer, Go, Golang, Java, REST APIs, microservices, Docker, Kubernetes, AWS, PostgreSQL, software engineer" />
+    <meta name="author" content="Ulpio Netto" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ulpio.github.io/Portifolio-ReactJS/" />
+    <link rel="alternate" type="text/plain" title="Resume (plain text)" href="https://ulpio.github.io/Portifolio-ReactJS/resume.txt" />
+
+
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="en" href="https://ulpio.github.io/Portifolio-ReactJS/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://ulpio.github.io/Portifolio-ReactJS/pt/" />
+    <link rel="alternate" hreflang="x-default" href="https://ulpio.github.io/Portifolio-ReactJS/" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://seudominio.com" />
-    <meta property="og:image" content="https://seudominio.com/preview.jpg" />
-    
-    <!-- Pré-carregar fontes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Título da página -->
-    <title>Ulpio Netto | Desenvolvedor Backend Go</title>
-    <script type="module" crossorigin src="/Portifolio-ReactJS/assets/index-BLr-yrZ2.js"></script>
-    <link rel="stylesheet" crossorigin href="/Portifolio-ReactJS/assets/index-DvnLmog8.css">
+    <meta property="og:url" content="https://ulpio.github.io/Portifolio-ReactJS/" />
+    <meta property="og:title" content="Ulpio Netto – Backend Software Engineer (Go, Java, AWS)" />
+    <meta property="og:description" content="Ulpio Netto, Backend Software Engineer working since 2022 with Go, Java, REST APIs, microservices, Docker, Kubernetes and AWS. Resume, experience and projects." />
+    <meta property="og:image" content="https://ulpio.github.io/Portifolio-ReactJS/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:site_name" content="Ulpio Netto – Portfolio" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://ulpio.github.io/Portifolio-ReactJS/" />
+    <meta name="twitter:title" content="Ulpio Netto – Backend Software Engineer (Go, Java, AWS)" />
+    <meta name="twitter:description" content="Ulpio Netto, Backend Software Engineer working since 2022 with Go, Java, REST APIs, microservices, Docker, Kubernetes and AWS. Resume, experience and projects." />
+    <meta name="twitter:image" content="https://ulpio.github.io/Portifolio-ReactJS/og-image.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/Portifolio-ReactJS/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/Portifolio-ReactJS/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/Portifolio-ReactJS/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)" />
+
+    <script>
+      (function () {
+        try {
+          var c = localStorage.getItem('theme-choice');
+          var dark = c ? c === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.add(dark ? 'dark-theme' : 'light-theme');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Preconnect for Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Preload fonts -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    />
+
+    <!-- JSON-LD Schema.org -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://ulpio.github.io/Portifolio-ReactJS/","url":"https://ulpio.github.io/Portifolio-ReactJS/","inLanguage":"en","mainEntity":{"@id":"https://ulpio.github.io/Portifolio-ReactJS/#person"}},{"@type":"Person","@id":"https://ulpio.github.io/Portifolio-ReactJS/#person","name":"Ulpio Netto","jobTitle":"Backend Software Engineer","description":"Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently on the conversational team at Nio, working on Java microservices.","email":"mailto:ulpionetto0@gmail.com","telephone":"+5582998118668","url":"https://ulpio.github.io/Portifolio-ReactJS/","address":{"@type":"PostalAddress","addressLocality":"Maceió","addressRegion":"AL","addressCountry":"BR"},"sameAs":["https://github.com/Ulpio","https://linkedin.com/in/ulpionetto"],"knowsAbout":["Go (Golang)","Java","JavaScript","TypeScript","Python","Node.js","SQL","Gin","SQLC","GORM","Spring Boot","React","FastAPI","Next.js","PostgreSQL","MySQL","MongoDB","Redis","Amazon RDS","AWS (EC2, S3, SQS, SNS, RDS)","Docker","Kubernetes","Terraform","Nginx","GitHub Actions","ArgoCD","CI/CD","Microservices Architecture","REST API Design","Event-Driven Architecture","Infrastructure as Code","GitOps","Observability (OpenTelemetry, Jaeger)","Technical Leadership","Agile / Scrum"],"knowsLanguage":["Portuguese","English","Mandarin Chinese"],"worksFor":[{"@type":"OrganizationRole","roleName":"Software Engineer (Mid-level)","startDate":"2026-07","worksFor":{"@type":"Organization","name":"Nio"}}],"alumniOf":[{"@type":"OrganizationRole","roleName":"Tech Lead (Freelance)","startDate":"2026-02","endDate":"2026-12","alumniOf":{"@type":"Organization","name":"SonorIA"}},{"@type":"OrganizationRole","roleName":"Backend Software Engineer","startDate":"2025-09","endDate":"2026-06","alumniOf":{"@type":"Organization","name":"Yes Technology"}},{"@type":"OrganizationRole","roleName":"Backend Developer (Freelance)","startDate":"2025-06","endDate":"2025-10","alumniOf":{"@type":"Organization","name":"guIA Travel Hub"}},{"@type":"OrganizationRole","roleName":"Backend Software Engineer","startDate":"2024-10","endDate":"2025-03","alumniOf":{"@type":"Organization","name":"Registartt"}},{"@type":"OrganizationRole","roleName":"Backend Team Lead","startDate":"2022-03","endDate":"2025-09","alumniOf":{"@type":"Organization","name":"OxeTech (State Government of Alagoas)"}},{"@type":"CollegeOrUniversity","name":"Afya Unima"}],"subjectOf":[{"@type":"DigitalDocument","name":"Resume (PDF)","inLanguage":"en","encodingFormat":"application/pdf","url":"https://ulpio.github.io/Portifolio-ReactJS/Ulpio-Netto-Resume.pdf"},{"@type":"DigitalDocument","name":"Currículo (PDF)","inLanguage":"pt-BR","encodingFormat":"application/pdf","url":"https://ulpio.github.io/Portifolio-ReactJS/Ulpio-Netto-Curriculo.pdf"}]},{"@type":"ItemList","name":"Projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Vergo","description":"Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing.","url":"https://github.com/Ulpio/vergo"}}]}]}</script>
+    <script type="module" crossorigin src="/Portifolio-ReactJS/assets/index-B-sX06YX.js"></script>
+    <link rel="stylesheet" crossorigin href="/Portifolio-ReactJS/assets/index-DGm8IJhV.css">
   </head>
   <body>
-    <div id="root"></div>
-    
-    <!-- Script opcional para animações suaves de scroll -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        // Scroll suave para links internos
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-          anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-              window.scrollTo({
-                top: targetElement.offsetTop - 80, // Ajuste para o header fixo
-                behavior: 'smooth'
-              });
-            }
-          });
-        });
-      });
-    </script>
+    <div id="root"><a href="#main-content" class="skip-link">Skip to main content</a><header class="header"><div class="header__inner container"><a href="#top" class="header__name" aria-label="Ulpio Netto - back to top">Ulpio Netto</a><nav aria-label="Main navigation" class="header__nav"><a href="#about" class="header__link">About</a><a href="#experience" class="header__link">Experience</a><a href="#projects" class="header__link">Projects</a><a href="#contact" class="header__link">Contact</a></nav><div class="header__actions"><button class="lang-switcher" aria-label="Switch to Portuguese" type="button"><span class="lang-option active">EN</span><span class="lang-divider" aria-hidden="true">/</span><span class="lang-option ">PT</span></button><button class="theme-toggle" aria-label="Switch to dark mode" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="header__menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button></div></div></header><main id="main-content"><section id="top" class="hero container" aria-labelledby="hero-name"><h1 id="hero-name" class="hero__name">Ulpio Netto</h1><p class="hero__lede">I build Go and Java backends that hold up in production: APIs, legacy migrations, and infrastructure on AWS.</p><p class="hero__meta muted">Maceió, Brazil · remote, hybrid or on-site · open to relocation</p><ul class="hero__links"><li><a class="link" href="mailto:ulpionetto0@gmail.com">Email</a></li><li><a class="link" href="https://github.com/Ulpio" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a class="link" href="https://linkedin.com/in/ulpionetto" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li><li><a class="link" href="/Portifolio-ReactJS/Ulpio-Netto-Resume.pdf" download="">Download CV ↓</a></li></ul></section><section id="about" class="section" aria-labelledby="about-heading"><div class="container section__grid"><h2 id="about-heading" class="section__title">About</h2><div class="about"><div class="about__text"><p>I have worked as a software engineer since 2022, almost always on the server side. Today I am on the conversational team at Nio, working on Java microservices.</p><p>Before that I built enterprise systems in Go on AWS at Yes Technology: field-level data privacy under Brazil&#x27;s LGPD, queue-driven report generation, and Kubernetes deployments managed with Terraform and ArgoCD. I have also led two teams: OxeTech&#x27;s backend team and the multidisciplinary team behind the SonorIA MVP.</p></div><ul class="about__figures"><li><span class="about__figure">200→60 ms</span><span class="about__figure-label muted">average API response time at OxeTech after the Go migration I led</span></li><li><span class="about__figure">20k+</span><span class="about__figure-label muted">registered users on OxeTech, about 1,500 visits a day</span></li><li><span class="about__figure">100%</span><span class="about__figure-label muted">of sensitive-data access audited by the LGPD system I built at Yes</span></li></ul><dl class="about__tools"><div class="about__tool-row"><dt class="muted">Languages</dt><dd>Go (Golang), Java, JavaScript, TypeScript, Python, Node.js, SQL</dd></div><div class="about__tool-row"><dt class="muted">Frameworks</dt><dd>Gin, SQLC, GORM, Spring Boot, React, FastAPI, Next.js</dd></div><div class="about__tool-row"><dt class="muted">Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Amazon RDS</dd></div><div class="about__tool-row"><dt class="muted">Infra</dt><dd>AWS (EC2, S3, SQS, SNS, RDS), Docker, Kubernetes, Terraform, Nginx, GitHub Actions, ArgoCD, CI/CD</dd></div><div class="about__tool-row"><dt class="muted">Spoken</dt><dd>Portuguese (native), English (fluent), Mandarin Chinese (beginner)</dd></div></dl></div></div></section><section id="experience" class="section inverse" aria-labelledby="experience-heading"><div class="container section__grid"><h2 id="experience-heading" class="section__title">Experience</h2><ol class="xp"><li class="xp__item"><p class="xp__period mono muted">Jul 2026 – Present</p><article><h3 class="xp__company">Nio</h3><p class="xp__role">Software Engineer (Mid-level)</p><ul class="xp__highlights"><li>Member of the conversational team, building and maintaining the team&#x27;s Java microservices</li></ul><p class="xp__stack mono muted">Java · Microservices</p></article></li><li class="xp__item"><p class="xp__period mono muted">Feb 2026 – Dec 2026</p><article><h3 class="xp__company">SonorIA</h3><p class="xp__role">Tech Lead (Freelance)</p><ul class="xp__highlights"><li>Led the delivery of the MVP of an AI platform that analyzes auditory electrophysiology exams (PEATE, PEAC, VEMP) to support clinicians</li><li>Coordinated a multidisciplinary team across AI, frontend, backend and research</li></ul><p class="xp__stack mono muted">Node.js · TypeScript · Python · FastAPI · Next.js · PostgreSQL</p></article></li><li class="xp__item"><p class="xp__period mono muted">Sep 2025 – Jun 2026</p><article><h3 class="xp__company">Yes Technology</h3><p class="xp__role">Backend Software Engineer</p><ul class="xp__highlights"><li>Designed and shipped a field-level privacy system (LGPD) that audits 100% of sensitive-data access, with a justified-access flow, masking, and an audit trail in Go, rolled out gradually behind a feature flag</li><li>Built an asynchronous report-generation microservice in Go from scratch (PDF/XLS), processing hundreds of reports per month via AWS SQS/SNS, with S3 storage and a TypeScript CLI running on Kubernetes</li><li>Implemented object-level access control that met the client&#x27;s compliance requirement, covering the MySQL schema, business logic, and UUID-traceable error messages, validated by integration tests</li><li>Evolved the MySQL master-data layer with dozens of versioned migrations (Objectclass/Relationclass model), fixing referential integrity and translations</li><li>Maintained the Kubernetes (Istio) deployment on AWS via Terraform and GitOps (ArgoCD), with distributed tracing (OpenTelemetry/Jaeger) and structured logging</li></ul><p class="xp__stack mono muted">Go · TypeScript · MySQL · PostgreSQL · AWS SQS/SNS · S3 · Kubernetes · Terraform · ArgoCD</p></article></li><li class="xp__item"><p class="xp__period mono muted">Jun 2025 – Oct 2025</p><article><h3 class="xp__company">guIA Travel Hub</h3><p class="xp__role">Backend Developer (Freelance)</p><ul class="xp__highlights"><li>Hired to architect and deliver the MVP backend in Go/Java for an AI-powered travel itinerary platform</li><li>Built dynamic itinerary generation engine integrating external tourism APIs and AI recommendations</li><li>Designed PostgreSQL schema for multi-profile user management (travelers, agencies)</li><li>Deployed on AWS EC2 with S3 for asset storage and automated CI/CD pipelines</li></ul><p class="xp__stack mono muted">Go · Java · PostgreSQL · AWS EC2 · S3</p></article></li><li class="xp__item"><p class="xp__period mono muted">Oct 2024 – Mar 2025</p><article><h3 class="xp__company">Registartt</h3><p class="xp__role">Backend Software Engineer</p><ul class="xp__highlights"><li>Built the platform backend from scratch in Go (Gin, SQLC), delivering a REST API with authentication and authorization</li><li>Designed a distributed caching layer and asynchronous task processing to improve throughput</li><li>Added structured logging with monitoring dashboards and interactive API documentation</li></ul><p class="xp__stack mono muted">Go · Gin · SQLC · PostgreSQL</p></article></li><li class="xp__item"><p class="xp__period mono muted">Mar 2022 – Sep 2025</p><article><h3 class="xp__company">OxeTech (State Government of Alagoas)</h3><p class="xp__role">Backend Team Lead</p><ul class="xp__highlights"><li>Led a 4-person backend team through the migration of a legacy JavaScript API to Go (50+ endpoints), cutting average response time from 200 ms to 60 ms</li><li>Platform serves 20,000+ registered users and about 1,500 visits per day</li><li>Coordinated backend, frontend and DevOps workflows</li><li>Designed and maintained services in Go, Java and Node.js with PostgreSQL and MongoDB</li><li>Managed Docker/Kubernetes deployments on AWS with automated CI/CD pipelines</li></ul><p class="xp__stack mono muted">Go · Java · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · AWS</p></article></li></ol></div></section><section id="projects" class="section" aria-labelledby="projects-heading"><div class="container"><h2 id="projects-heading" class="section__title projects__heading">Projects</h2><ul class="projects"><li><a class="project" href="https://www.niointernet.com.br" target="_blank" rel="noopener noreferrer"><div class="project__media"><img src="/Portifolio-ReactJS/projects/nio.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"/></div><div class="project__head"><h3 class="project__name">Nio</h3><span class="project__year mono muted">2026<span class="project__arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span></div><p class="project__summary">Brazilian fiber internet provider (formerly Oi Fibra). I am on the conversational team, building Java microservices.</p><p class="project__stack mono muted">Java · Microservices</p></a></li><li><a class="project" href="https://github.com/Ulpio/vergo" target="_blank" rel="noopener noreferrer"><div class="project__media"><img src="/Portifolio-ReactJS/projects/vergo.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"/></div><div class="project__head"><h3 class="project__name">Vergo</h3><span class="project__year mono muted">2025<span class="project__arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span></div><p class="project__summary">Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing.</p><p class="project__stack mono muted">Go · PostgreSQL · Gin · SQLC · Stripe · AWS S3 · GitHub Actions</p></a></li><li><a class="project" href="https://oxetech.al.gov.br" target="_blank" rel="noopener noreferrer"><div class="project__media"><img src="/Portifolio-ReactJS/projects/oxetech.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"/></div><div class="project__head"><h3 class="project__name">OxeTech</h3><span class="project__year mono muted">2022–2025<span class="project__arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span></div><p class="project__summary">Alagoas state tech-education platform; its API was migrated from JavaScript to Go.</p><p class="project__stack mono muted">Go · JavaScript · PostgreSQL</p></a></li><li><a class="project" href="https://yes.technology/pt-BR" target="_blank" rel="noopener noreferrer"><div class="project__media"><img src="/Portifolio-ReactJS/projects/yes.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"/></div><div class="project__head"><h3 class="project__name">Yes Technology</h3><span class="project__year mono muted">2025–2026<span class="project__arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span></div><p class="project__summary">Low-code enterprise platform with a BPMN engine and a distributed Go backend on AWS.</p><p class="project__stack mono muted">Go · TypeScript · PostgreSQL · AWS SQS · AWS S3 · Kubernetes · Terraform</p></a></li><li><a class="project" href="https://sonoria.com.br" target="_blank" rel="noopener noreferrer"><div class="project__media"><img src="/Portifolio-ReactJS/projects/sonoria.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"/></div><div class="project__head"><h3 class="project__name">SonorIA</h3><span class="project__year mono muted">2026<span class="project__arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span></div><p class="project__summary">Web platform that uses AI to analyze auditory electrophysiology exams.</p><p class="project__stack mono muted">Node.js · TypeScript · Python · FastAPI · Next.js · PostgreSQL</p></a></li></ul></div></section></main><footer id="contact" class="footer accent-block" aria-labelledby="contact-heading"><div class="container"><h2 id="contact-heading" class="footer__cta">Let&#x27;s talk.</h2><p class="footer__lede muted">Hiring for a backend role, or have a system that needs work? Email is the fastest way to reach me.</p><div class="footer__email-row"><a class="footer__email" href="mailto:ulpionetto0@gmail.com">ulpionetto0@gmail.com</a></div><ul class="footer__links"><li><a class="link" href="https://wa.me/5582998118668" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li><li><a class="link" href="https://github.com/Ulpio" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a class="link" href="https://linkedin.com/in/ulpionetto" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li><li><a class="link" href="/Portifolio-ReactJS/Ulpio-Netto-Resume.pdf" download="">Download CV ↓</a></li></ul><div class="footer__bottom muted"><span>© <!-- -->2026<!-- --> Ulpio Netto</span><a class="link" href="#top">Back to top ↑</a></div></div></footer></div>
   </body>
 </html>

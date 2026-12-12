@@ -1,0 +1,22 @@
+# Ulpio Netto
+
+> Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently on the conversational team at Nio, working on Java microservices.
+
+Location: Maceió, Brazil (open to remote, hybrid or on-site roles, and to relocation) · Contact: ulpionetto0@gmail.com · https://linkedin.com/in/ulpionetto · https://github.com/Ulpio
+
+## Resume
+- [Resume (plain text, English)](https://ulpio.github.io/Portifolio-ReactJS/resume.txt)
+- [Resume (PDF, English)](https://ulpio.github.io/Portifolio-ReactJS/Ulpio-Netto-Resume.pdf)
+- [Currículo (texto, português)](https://ulpio.github.io/Portifolio-ReactJS/curriculo.txt)
+- [Currículo (PDF, português)](https://ulpio.github.io/Portifolio-ReactJS/Ulpio-Netto-Curriculo.pdf)
+
+## Pages
+- [Portfolio (English)](https://ulpio.github.io/Portifolio-ReactJS/)
+- [Portfólio (português)](https://ulpio.github.io/Portifolio-ReactJS/pt/)
+
+## Projects
+- [Nio](https://www.niointernet.com.br): Brazilian fiber internet provider (formerly Oi Fibra). I am on the conversational team, building Java microservices.
+- [Vergo](https://github.com/Ulpio/vergo): Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing.
+- [OxeTech](https://oxetech.al.gov.br): Alagoas state tech-education platform; its API was migrated from JavaScript to Go.
+- [Yes Technology](https://yes.technology/pt-BR): Low-code enterprise platform with a BPMN engine and a distributed Go backend on AWS.
+- [SonorIA](https://sonoria.com.br): Web platform that uses AI to analyze auditory electrophysiology exams.

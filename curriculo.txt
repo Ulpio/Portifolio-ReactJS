@@ -1,0 +1,58 @@
+Ulpio Netto
+Engenheiro de Software Backend
+ulpionetto0@gmail.com | +55 82 9 9811-8668 | Maceió, Brasil | linkedin.com/in/ulpionetto | github.com/Ulpio | ulpio.github.io/Portifolio-ReactJS
+Aberto a remoto, híbrido ou presencial, e a realocação
+
+RESUMO
+Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje no time conversacional da Nio, trabalhando com microsserviços em Java.
+Liderou dois times: um time de backend de 4 pessoas que migrou de JavaScript para Go uma plataforma do governo estadual com mais de 20 mil usuários, reduzindo o tempo médio de resposta da API de 200 ms para 60 ms, e um time multidisciplinar (IA, frontend, backend, pesquisa) que entregou o MVP da SonorIA.
+
+HABILIDADES
+Linguagens: Go (Golang), Java, JavaScript, TypeScript, Python, Node.js, SQL
+Frameworks: Gin, SQLC, GORM, Spring Boot, React, FastAPI, Next.js
+Bancos de dados: PostgreSQL, MySQL, MongoDB, Redis, Amazon RDS
+Cloud & DevOps: AWS (EC2, S3, SQS, SNS, RDS), Docker, Kubernetes, Terraform, Nginx, GitHub Actions, ArgoCD, CI/CD
+Práticas: Arquitetura de Microsserviços, Design de APIs REST, Arquitetura Orientada a Eventos, Infraestrutura como Código, GitOps, Observabilidade (OpenTelemetry, Jaeger), Liderança Técnica, Ágil / Scrum
+
+EXPERIÊNCIA
+Nio | Engenheiro de Software Pleno | jul 2026 – atual
+- Integrante do time conversacional, desenvolvendo e mantendo os microsserviços do time em Java
+
+SonorIA | Tech Lead (Freelance) | fev 2026 – dez 2026
+- Liderei a entrega do MVP de uma plataforma com IA que analisa exames eletrofisiológicos auditivos (PEATE, PEAC, VEMP) para apoiar profissionais de saúde
+- Coordenei um time multidisciplinar de IA, frontend, backend e pesquisa
+
+Yes Technology | Engenheiro de Software Backend | set 2025 – jun 2026
+- Projetei e entreguei um sistema de privacidade a nível de campo (LGPD) que audita 100% dos acessos a dados sensíveis, com fluxo de acesso justificado, mascaramento e trilha de auditoria em Go, liberado gradualmente via feature-flag
+- Criei do zero um microsserviço em Go de geração assíncrona de relatórios (PDF/XLS), processando centenas de relatórios por mês via AWS SQS/SNS, com storage em S3 e um CLI TypeScript rodando em Kubernetes
+- Implementei controle de acesso a nível de objeto que atendeu a requisito de compliance do cliente, cobrindo schema MySQL, regra de negócio e erros rastreáveis por UUID, validado por testes de integração
+- Evoluí a camada de master data em MySQL com dezenas de migrations versionadas (modelo Objectclass/Relationclass), corrigindo integridade referencial e traduções
+- Sustentei o deploy em Kubernetes (Istio) na AWS via Terraform e GitOps (ArgoCD), com tracing distribuído (OpenTelemetry/Jaeger) e logs estruturados
+
+guIA Travel Hub | Desenvolvedor Backend (Freelance) | jun 2025 – out 2025
+- Contratado para arquitetar e entregar o MVP backend em Go/Java para plataforma de roteiros de viagem com IA
+- Construí motor de geração dinâmica de itinerários integrando APIs externas de turismo e recomendações de IA
+- Projetei schema PostgreSQL para gestão de usuários multi-perfil (viajantes, agências)
+- Deploy em AWS EC2 com S3 para armazenamento de assets e pipelines CI/CD automatizados
+
+Registartt | Engenheiro de Software Backend | out 2024 – mar 2025
+- Construí o backend da plataforma do zero em Go (Gin, SQLC), entregando uma API REST com autenticação e autorização
+- Projetei uma camada de cache distribuído e processamento assíncrono de tarefas para melhorar o throughput
+- Adicionei logs estruturados com dashboards de monitoramento e documentação interativa da API
+
+OxeTech (Governo de Alagoas) | Tech Lead de Backend | mar 2022 – set 2025
+- Liderei um time de backend de 4 pessoas na migração de uma API legada em JavaScript para Go (50+ endpoints), reduzindo o tempo médio de resposta de 200 ms para 60 ms
+- Plataforma com mais de 20 mil usuários cadastrados e cerca de 1.500 acessos por dia
+- Coordenei os fluxos de trabalho de backend, frontend e DevOps
+- Projetei e mantive serviços em Go, Java e Node.js com PostgreSQL e MongoDB
+- Gerenciei deploys Docker/Kubernetes na AWS com pipelines CI/CD automatizados
+
+PROJETOS
+Vergo | https://github.com/Ulpio/vergo
+- Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe.
+
+FORMAÇÃO
+Bacharelado em Ciência da Computação | Afya Unima | 2022 – 2026 | Concluído
+
+IDIOMAS
+Português: Nativo, Inglês: Fluente, Mandarim: Iniciante
