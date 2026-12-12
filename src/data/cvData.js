@@ -38,11 +38,11 @@ export const cvData = {
 
   summary: {
     en: [
-      'Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently on the conversational team at Nio, working on Java microservices.',
+      'Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently at Nio, working on Java microservices.',
       'Has led two teams: a 4-person backend team that moved a state-government platform with 20,000+ users from JavaScript to Go, cutting average API response time from 200 ms to 60 ms, and a multidisciplinary team (AI, frontend, backend, research) that shipped the SonorIA MVP.',
     ],
     pt: [
-      'Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje no time conversacional da Nio, trabalhando com microsserviços em Java.',
+      'Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje na Nio, trabalhando com microsserviços em Java.',
       'Liderou dois times: um time de backend de 4 pessoas que migrou de JavaScript para Go uma plataforma do governo estadual com mais de 20 mil usuários, reduzindo o tempo médio de resposta da API de 200 ms para 60 ms, e um time multidisciplinar (IA, frontend, backend, pesquisa) que entregou o MVP da SonorIA.',
     ],
   },
@@ -82,8 +82,8 @@ export const cvData = {
       role: { en: 'Software Engineer (Mid-level)', pt: 'Engenheiro de Software Pleno' },
       stack: 'Java · Microservices',
       highlights: {
-        en: ['Member of the conversational team, building and maintaining the team\'s Java microservices'],
-        pt: ['Integrante do time conversacional, desenvolvendo e mantendo os microsserviços do time em Java'],
+        en: ['Building and maintaining Java microservices'],
+        pt: ['Desenvolvimento e manutenção de microsserviços em Java'],
       },
     },
     {

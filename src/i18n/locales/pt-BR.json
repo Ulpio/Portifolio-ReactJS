@@ -57,7 +57,7 @@
   },
   "projectData": {
     "nio": {
-      "summary": "Provedora de internet fibra (antiga Oi Fibra). Faço parte do time conversacional, desenvolvendo microsserviços em Java."
+      "summary": "Provedora de internet fibra (antiga Oi Fibra). Desenvolvo microsserviços em Java."
     },
     "vergo": {
       "summary": "Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe."
