@@ -1,66 +1,40 @@
 {
   "nav": {
     "about": "Sobre",
-    "projects": "Projetos",
     "experience": "Experiência",
     "contact": "Contato",
     "backToTop": "Ulpio Netto - voltar ao topo"
   },
   "hero": {
     "downloadCV": "Baixar CV ↓",
-    "lede": "Construo backends em Go e Java que aguentam produção: APIs, migração de sistemas legados e infraestrutura na AWS.",
+    "lede": "Engenheiro de software backend. Go, Java, filas e Kubernetes na AWS.",
     "meta": "Maceió, Brasil · remoto, híbrido ou presencial · aberto a realocação",
-    "email": "Email"
+    "since": {
+      "label": "backend em produção",
+      "word": "desde",
+      "sr": "Backend em produção desde 2022: Go, Java e AWS."
+    }
   },
   "about": {
     "title": "Sobre",
-    "p1": "Trabalho como engenheiro de software desde 2022, quase sempre do lado do servidor. Hoje estou no time conversacional da Nio, trabalhando com microsserviços em Java.",
+    "p1": "Trabalho como engenheiro de software desde 2022, quase sempre do lado do servidor. Hoje estou na Nio, trabalhando com microsserviços em Java.",
     "p2": "Antes, construí sistemas corporativos em Go na AWS na Yes Technology: privacidade de dados por campo seguindo a LGPD, geração de relatórios orientada a filas e deploy em Kubernetes com Terraform e ArgoCD. Também liderei dois times: o de backend do OxeTech e o time multidisciplinar que entregou o MVP da SonorIA.",
     "tools": {
       "languages": "Linguagens",
       "frameworks": "Frameworks",
       "databases": "Dados",
       "infra": "Infra",
-      "spoken": "Idiomas"
-    },
-    "figures": [
-      {
-        "value": "200→60 ms",
-        "label": "tempo médio de resposta da API do OxeTech depois da migração para Go que liderei"
-      },
-      {
-        "value": "20 mil+",
-        "label": "usuários cadastrados no OxeTech, cerca de 1.500 acessos por dia"
-      },
-      {
-        "value": "100%",
-        "label": "dos acessos a dados sensíveis auditados pelo sistema LGPD que construí na Yes"
-      }
-    ]
-  },
-  "projects": {
-    "title": "Projetos",
-    "newTab": "(abre em nova aba)"
-  },
-  "projectData": {
-    "nio": {
-      "summary": "Provedora de internet fibra (antiga Oi Fibra). Faço parte do time conversacional, desenvolvendo microsserviços em Java."
-    },
-    "vergo": {
-      "summary": "Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe."
-    },
-    "oxetech": {
-      "summary": "Plataforma de ensino de tecnologia do Governo de Alagoas; API migrada de JavaScript para Go."
-    },
-    "yes": {
-      "summary": "Plataforma low-code corporativa com motor BPMN e backend distribuído em Go na AWS."
-    },
-    "sonoria": {
-      "summary": "Plataforma web que usa IA para analisar exames eletrofisiológicos auditivos."
+      "spoken": "Idiomas",
+      "openSource": "Open source"
     }
   },
+  "projects": {
+    "newTab": "(abre em nova aba)"
+  },
   "experience": {
-    "title": "Experiência"
+    "title": "Experiência",
+    "span": "2022 → hoje",
+    "current": "Atual"
   },
   "footer": {
     "cta": "Vamos conversar.",
@@ -80,5 +54,22 @@
   "seo": {
     "title": "Ulpio Netto – Engenheiro de Software Backend (Go, Java, AWS)",
     "description": "Ulpio Netto, Engenheiro de Software Backend desde 2022, com Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS. Currículo e projetos."
+  },
+  "projectData": {
+    "nio": {
+      "summary": "Provedora de internet fibra (antiga Oi Fibra). Desenvolvo microsserviços em Java."
+    },
+    "vergo": {
+      "summary": "Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe."
+    },
+    "oxetech": {
+      "summary": "Plataforma de ensino de tecnologia do Governo de Alagoas; API migrada de JavaScript para Go."
+    },
+    "yes": {
+      "summary": "Plataforma low-code corporativa com motor BPMN e backend distribuído em Go na AWS."
+    },
+    "sonoria": {
+      "summary": "Plataforma web que usa IA para analisar exames eletrofisiológicos auditivos."
+    }
   }
 }

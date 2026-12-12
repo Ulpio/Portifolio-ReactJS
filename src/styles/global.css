@@ -1,12 +1,11 @@
-/* Global base + editorial layout primitives. Colors live in theme.css. */
+/* Global base + Swiss grid primitives. Colors live in theme.css. */
 
 :root {
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 
-  --container: 1100px;
-  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 4.4vw, 3.5rem);
   --header-h: 64px;
   --ease: 160ms ease;
 }
@@ -30,7 +29,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--ease), color var(--ease);
@@ -61,7 +60,7 @@ ol {
 
 ::selection {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
 }
 
 /* ── Layout ── */
@@ -73,48 +72,91 @@ ol {
 }
 
 .section {
-  border-top: 1px solid var(--line);
-  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+  padding: clamp(4rem, 8vw, 7rem) 0;
 }
 
-.section__grid {
-  display: grid;
-  gap: 1.5rem;
+/* Section head: title left, mono note right, heavy rule under the header bar. */
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .section__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.section__note {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* 12-column grid used by text sections: label on 3 columns, body on 9. */
+.grid12 {
+  display: grid;
+  gap: 1.25rem;
 }
 
 @media (min-width: 900px) {
-  .section__grid {
-    grid-template-columns: 1fr 3fr;
-    gap: 3rem;
+  .grid12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
   }
 
-  .section__title {
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
-    align-self: start;
+  .grid12__label {
+    grid-column: span 3;
   }
+
+  .grid12__body {
+    grid-column: span 9;
+  }
+}
+
+/* Buttons: square, heavy, at least 48px tall. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  border: 2px solid transparent;
+  transition: opacity var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn--light {
+  background: #ffffff;
+  color: #111111;
+}
+
+.btn--outline {
+  border-color: currentColor;
 }
 
 /* ── Text links ── */
 
 .link {
   text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-soft);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
   transition: color var(--ease), text-decoration-color var(--ease);
 }
 
 .link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration-color: currentColor;
 }
 
@@ -130,7 +172,7 @@ ol {
 /* ── Accessibility ── */
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent-text);
   outline-offset: 3px;
 }
 

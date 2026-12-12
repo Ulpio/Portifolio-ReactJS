@@ -10,21 +10,21 @@ import { skillRows, sideProjects } from '../../data/profile.js';
 import en from '../../i18n/locales/en.json';
 import pt from '../../i18n/locales/pt-BR.json';
 
-const ACCENT = '#9a3c1a';
-const TEXT = '#1a1917';
-const MUTED = '#5c5850';
-const LINE = '#dedad2';
+const ACCENT = '#006b32';
+const TEXT = '#111111';
+const MUTED = '#55534e';
+const LINE = '#cfccc4';
 
 const s = StyleSheet.create({
   page: { paddingVertical: 30, paddingHorizontal: 42, fontSize: 9.5, fontFamily: 'Helvetica', color: TEXT },
-  name: { fontFamily: 'Times-Roman', fontSize: 26, marginBottom: 2 },
+  name: { fontFamily: 'Helvetica-Bold', fontSize: 26, letterSpacing: -0.6, marginBottom: 2 },
   title: { fontSize: 11.5, fontFamily: 'Helvetica-Bold', color: ACCENT, marginBottom: 4 },
   contact: { fontSize: 8.5, color: MUTED },
   rule: { borderBottomWidth: 1, borderBottomColor: TEXT, marginTop: 10 },
   section: { marginTop: 10 },
   heading: {
-    fontFamily: 'Times-Roman',
-    fontSize: 13,
+    fontFamily: 'Helvetica-Bold',
+    fontSize: 12,
     color: TEXT,
     paddingBottom: 3,
     marginBottom: 6,

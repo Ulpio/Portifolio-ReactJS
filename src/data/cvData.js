@@ -2,6 +2,9 @@
  * Single source for the site's Experience section, the CV PDF, the plain-text
  * resume, JSON-LD and llms.txt (see src/data/profile.js).
  *
+ * `summary` is the one-line result shown on the site; `logo` is a
+ * single-color mark in public/logos (null: the name is set as a wordmark).
+ *
  * Dates: `start`/`end` are ISO (YYYY or YYYY-MM); `end: null` means current.
  * Use periodLabel() to display them.
  */
@@ -35,11 +38,11 @@ export const cvData = {
 
   summary: {
     en: [
-      'Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently on the conversational team at Nio, working on Java microservices.',
+      'Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently at Nio, working on Java microservices.',
       'Has led two teams: a 4-person backend team that moved a state-government platform with 20,000+ users from JavaScript to Go, cutting average API response time from 200 ms to 60 ms, and a multidisciplinary team (AI, frontend, backend, research) that shipped the SonorIA MVP.',
     ],
     pt: [
-      'Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje no time conversacional da Nio, trabalhando com microsserviços em Java.',
+      'Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje na Nio, trabalhando com microsserviços em Java.',
       'Liderou dois times: um time de backend de 4 pessoas que migrou de JavaScript para Go uma plataforma do governo estadual com mais de 20 mil usuários, reduzindo o tempo médio de resposta da API de 200 ms para 60 ms, e um time multidisciplinar (IA, frontend, backend, pesquisa) que entregou o MVP da SonorIA.',
     ],
   },
@@ -71,18 +74,22 @@ export const cvData = {
   experience: [
     {
       slug: 'nio',
+      logo: '/logos/nio.webp',
+      summary: { en: 'Java microservices.', pt: 'Microsserviços Java.' },
       company: 'Nio',
       start: '2026-07',
       end: null,
       role: { en: 'Software Engineer (Mid-level)', pt: 'Engenheiro de Software Pleno' },
       stack: 'Java · Microservices',
       highlights: {
-        en: ['Member of the conversational team, building and maintaining the team\'s Java microservices'],
-        pt: ['Integrante do time conversacional, desenvolvendo e mantendo os microsserviços do time em Java'],
+        en: ['Building and maintaining Java microservices'],
+        pt: ['Desenvolvimento e manutenção de microsserviços em Java'],
       },
     },
     {
       slug: 'sonoria',
+      logo: '/logos/sonoria.webp',
+      summary: { en: 'Delivered the MVP of an AI tool for hearing exams, coordinating AI, frontend, backend and research.', pt: 'Entrega do MVP de IA para exames auditivos, coordenando IA, frontend, backend e pesquisa.' },
       company: 'SonorIA',
       start: '2026-02',
       end: '2026-12',
@@ -101,6 +108,8 @@ export const cvData = {
     },
     {
       slug: 'yes',
+      logo: '/logos/yes.webp',
+      summary: { en: 'LGPD privacy with 100% of sensitive-data access audited; asynchronous reports over SQS.', pt: 'Privacidade LGPD com 100% dos acessos sensíveis auditados; relatórios assíncronos via SQS.' },
       company: 'Yes Technology',
       start: '2025-09',
       end: '2026-06',
@@ -125,6 +134,8 @@ export const cvData = {
     },
     {
       slug: 'guia',
+      logo: '/logos/guia.webp',
+      summary: { en: 'Backend for the MVP of an AI travel-itinerary platform, in Go and Java.', pt: 'Backend do MVP de roteiros de viagem com IA, em Go e Java.' },
       company: 'guIA Travel Hub',
       start: '2025-06',
       end: '2025-10',
@@ -147,6 +158,8 @@ export const cvData = {
     },
     {
       slug: 'registartt',
+      logo: null,
+      summary: { en: 'Built the platform backend from scratch in Go, with Gin and SQLC.', pt: 'Backend da plataforma do zero em Go, com Gin e SQLC.' },
       company: 'Registartt',
       start: '2024-10',
       end: '2025-03',
@@ -167,6 +180,8 @@ export const cvData = {
     },
     {
       slug: 'oxetech',
+      logo: '/logos/oxetech.webp',
+      summary: { en: 'Led the 4-person team that moved the API to Go, serving 20,000+ users.', pt: 'Liderei o time de 4 pessoas que levou a API para Go, com 20 mil+ usuários.' },
       company: { en: 'OxeTech (State Government of Alagoas)', pt: 'OxeTech (Governo de Alagoas)' },
       start: '2022-03',
       end: '2025-09',

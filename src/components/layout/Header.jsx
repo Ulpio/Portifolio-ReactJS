@@ -6,9 +6,8 @@ import ThemeToggle from '../theme/ThemeToggle';
 import './Header.css';
 
 const NAV_LINKS = [
-  { key: 'nav.about', id: 'about' },
   { key: 'nav.experience', id: 'experience' },
-  { key: 'nav.projects', id: 'projects' },
+  { key: 'nav.about', id: 'about' },
   { key: 'nav.contact', id: 'contact' },
 ];
 
@@ -31,12 +30,16 @@ function NavLinks({ active, onNavigate, className }) {
 
 function Header() {
   const { t } = useTranslation();
-  const [scrolled, setScrolled] = useState(false);
+  // While the green hero band is under it, the header wears the band's colors.
+  const [onBand, setOnBand] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      const hero = document.getElementById('top');
+      setOnBand(hero ? hero.getBoundingClientRect().bottom > 100 : window.scrollY < 8);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -52,7 +55,7 @@ function Header() {
   const close = () => setMenuOpen(false);
 
   return (
-    <header className={`header${scrolled || menuOpen ? ' header--scrolled' : ''}`}>
+    <header className={`header${onBand && !menuOpen ? ' header--band' : ' header--paper'}`}>
       <div className="header__inner container">
         <a href="#top" className="header__name" aria-label={t('nav.backToTop')} onClick={close}>
           Ulpio Netto

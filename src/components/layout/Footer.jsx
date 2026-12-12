@@ -39,10 +39,12 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="footer accent-block" aria-labelledby="contact-heading">
+    <footer id="contact" className="footer ink-block" aria-labelledby="contact-heading">
       <div className="container">
-        <h2 id="contact-heading" className="footer__cta">{t('footer.cta')}</h2>
-        <p className="footer__lede muted">{t('footer.lede')}</p>
+        <div className="grid12">
+          <h2 id="contact-heading" className="footer__cta grid12__label">{t('footer.cta')}</h2>
+          <p className="footer__lede grid12__body">{t('footer.lede')}</p>
+        </div>
 
         <div className="footer__email-row">
           <a className="footer__email" href={`mailto:${email}`}>{email}</a>
