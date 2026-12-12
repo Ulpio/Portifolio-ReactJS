@@ -25,18 +25,6 @@
       "spoken": "Spoken"
     }
   },
-  "skills": {
-    "label": "// skills",
-    "title": "Technologies",
-    "subtitle": "Tools and technologies I use on a daily basis.",
-    "categories": {
-      "languages": "Languages",
-      "frameworks": "Frameworks & Libs",
-      "databases": "Databases",
-      "infra": "Infra & Cloud"
-    },
-    "skillsInAria": "Skills in {{category}}"
-  },
   "projects": {
     "title": "Projects",
     "newTab": "(opens in a new tab)"
@@ -166,35 +154,12 @@
     "freelance": "Freelance",
     "personalProject": "Personal Project"
   },
-  "contact": {
-    "label": "// contact",
-    "title": "Contact",
-    "subtitle": "Have a project in mind or want to discuss an opportunity? Get in touch!",
-    "formAria": "Contact form",
-    "nameLabel": "Name *",
-    "namePlaceholder": "Your name",
-    "emailLabel": "Email *",
-    "emailPlaceholder": "your@email.com",
-    "messageLabel": "Message *",
-    "messagePlaceholder": "Hello! I'd like to discuss...",
-    "submit": "Send message",
-    "sending": "Sending...",
-    "errors": {
-      "nameRequired": "Name is required",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Invalid email",
-      "messageRequired": "Message is required"
-    },
-    "success": "Message sent successfully!",
-    "error": "Failed to send message. Please try again."
-  },
   "footer": {
-    "rights": "All rights reserved.",
-    "builtWith": "Built with React + Vite",
-    "socialAria": "Social links",
-    "githubAria": "Ulpio Netto's GitHub",
-    "linkedinAria": "Ulpio Netto's LinkedIn",
-    "emailAria": "Send email to Ulpio Netto"
+    "cta": "Let's talk.",
+    "lede": "Hiring for a backend role, or have a system that needs work? Email is the fastest way to reach me.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "backToTop": "Back to top ↑"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -207,15 +172,5 @@
   "seo": {
     "title": "Ulpio Netto – Backend Developer | Go & Java | Software Engineer",
     "description": "Portfolio of Ulpio Netto, Backend Developer with 5+ years of experience in Go, Java, REST APIs, microservices, Docker, Kubernetes, and AWS."
-  },
-  "languages": {
-    "label": "// languages",
-    "title": "Languages",
-    "portuguese": "Portuguese",
-    "english": "English",
-    "mandarin": "Mandarin Chinese",
-    "native": "Native",
-    "fluent": "Fluent",
-    "beginner": "Beginner (studying)"
   }
 }

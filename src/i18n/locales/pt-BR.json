@@ -25,18 +25,6 @@
       "spoken": "Idiomas"
     }
   },
-  "skills": {
-    "label": "// skills",
-    "title": "Tecnologias",
-    "subtitle": "Ferramentas e tecnologias que uso no dia a dia.",
-    "categories": {
-      "languages": "Linguagens",
-      "frameworks": "Frameworks & Libs",
-      "databases": "Bancos de Dados",
-      "infra": "Infra & Cloud"
-    },
-    "skillsInAria": "Habilidades em {{category}}"
-  },
   "projects": {
     "title": "Projetos",
     "newTab": "(abre em nova aba)"
@@ -166,35 +154,12 @@
     "freelance": "Freelance",
     "personalProject": "Projeto Pessoal"
   },
-  "contact": {
-    "label": "// contact",
-    "title": "Contato",
-    "subtitle": "Tem um projeto em mente ou quer conversar sobre uma oportunidade? Entre em contato!",
-    "formAria": "Formulário de contato",
-    "nameLabel": "Nome *",
-    "namePlaceholder": "Seu nome",
-    "emailLabel": "Email *",
-    "emailPlaceholder": "seu@email.com",
-    "messageLabel": "Mensagem *",
-    "messagePlaceholder": "Olá! Gostaria de conversar sobre...",
-    "submit": "Enviar mensagem",
-    "sending": "Enviando...",
-    "errors": {
-      "nameRequired": "Nome é obrigatório",
-      "emailRequired": "Email é obrigatório",
-      "emailInvalid": "Email inválido",
-      "messageRequired": "Mensagem é obrigatória"
-    },
-    "success": "Mensagem enviada com sucesso!",
-    "error": "Falha ao enviar mensagem. Tente novamente."
-  },
   "footer": {
-    "rights": "Todos os direitos reservados.",
-    "builtWith": "Desenvolvido com React + Vite",
-    "socialAria": "Links sociais",
-    "githubAria": "GitHub de Ulpio Netto",
-    "linkedinAria": "LinkedIn de Ulpio Netto",
-    "emailAria": "Enviar email para Ulpio Netto"
+    "cta": "Vamos conversar.",
+    "lede": "Tem uma vaga de backend ou um sistema que precisa de ajuda? Email é o jeito mais rápido de falar comigo.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "backToTop": "Voltar ao topo ↑"
   },
   "a11y": {
     "skipToContent": "Pular para o conteúdo principal",
@@ -207,15 +172,5 @@
   "seo": {
     "title": "Ulpio Netto – Desenvolvedor Backend | Go & Java | Engenheiro de Software",
     "description": "Portfolio de Ulpio Netto, Desenvolvedor Backend com 5+ anos de experiência em Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS."
-  },
-  "languages": {
-    "label": "// languages",
-    "title": "Idiomas",
-    "portuguese": "Português",
-    "english": "Inglês",
-    "mandarin": "Mandarim",
-    "native": "Nativo",
-    "fluent": "Fluente",
-    "beginner": "Iniciante (estudando)"
   }
 }
