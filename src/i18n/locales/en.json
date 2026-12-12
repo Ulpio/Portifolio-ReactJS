@@ -38,12 +38,8 @@
     "skillsInAria": "Skills in {{category}}"
   },
   "projects": {
-    "label": "// projects",
     "title": "Projects",
-    "subtitle": "Some of the projects I've built and contributed to.",
-    "viewOnGithub": "View {{name}} on GitHub",
-    "visitProject": "Visit {{name}}",
-    "techAria": "Technologies used"
+    "newTab": "(opens in a new tab)"
   },
   "projectData": {
     "registartt": {
@@ -67,7 +63,8 @@
         "Project CRUD with audit log",
         "CI/CD with GitHub Actions (build + test)",
         "Dependabot and CodeQL for security"
-      ]
+      ],
+      "summary": "Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing."
     },
     "oxetech": {
       "description": "Platform for the State of Alagoas Government Program for technology education. I rewrote the API from JavaScript to Go, with response times up to 75% faster and multiple access levels.",
@@ -77,7 +74,8 @@
         "Multiple access levels and business rules",
         "Response times up to 75% faster",
         "Well-organized, maintainable API"
-      ]
+      ],
+      "summary": "Alagoas state tech-education platform. I moved its API from JavaScript to Go."
     },
     "guia": {
       "description": "Tourism hub that uses AI to build personalized travel itineraries based on the traveler's profile.",
@@ -101,7 +99,8 @@
         "MySQL master-data layer: Objectclass/Relationclass model and dozens of versioned migrations",
         "Kubernetes (Istio) deployment on AWS with Terraform and GitOps via ArgoCD",
         "Observability with distributed tracing (OpenTelemetry/Jaeger) and structured logging"
-      ]
+      ],
+      "summary": "Low-code enterprise platform with a BPMN engine and a distributed Go backend on AWS."
     },
     "sonoria": {
       "description": "AI-powered web platform for automated analysis of auditory electrophysiological exams (PEATE, PEAC, VEMP), to support healthcare professionals in clinical decision-making.",
@@ -112,7 +111,8 @@
         "Interactive waveform visualization",
         "Authentication with profiles (professional, student, professor)",
         "Legacy system data migration (EPWin)"
-      ]
+      ],
+      "summary": "Web platform that uses AI to analyze auditory electrophysiology exams."
     }
   },
   "experience": {

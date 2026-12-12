@@ -13,6 +13,7 @@ export const projects = [
   },
   {
     slug: 'vergo',
+    year: '2025',
     title: 'Vergo',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
@@ -29,6 +30,7 @@ export const projects = [
   },
   {
     slug: 'oxetech',
+    year: '2021–2025',
     title: 'OxeTech',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
@@ -55,6 +57,7 @@ export const projects = [
   },
   {
     slug: 'yes',
+    year: '2025–2026',
     title: 'Yes Technology',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
@@ -86,7 +89,4 @@ export const projects = [
   },
 ];
 
-const FEATURED_TITLES = ['Vergo', 'Plataforma Registartt', 'Yes Technology'];
-export const previewProjects = FEATURED_TITLES.map(
-  (title) => projects.find((p) => p.title === title)
-).filter(Boolean);
+export const linkedProjects = projects.filter((p) => p.demoLink && p.demoLink !== '#');

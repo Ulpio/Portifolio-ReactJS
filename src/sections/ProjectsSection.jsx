@@ -1,120 +1,96 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SiGithub } from 'react-icons/si';
-import { MdOpenInNew } from 'react-icons/md';
-import { projects } from '../data/projects';
+import { linkedProjects } from '../data/projects';
 import './ProjectsSection.css';
 
-const TITLE_SLUG_MAP = {
-  'Plataforma Registartt': 'registartt',
-  'Vergo': 'vergo',
-  'OxeTech': 'oxetech',
-  'guIA Travel Hub': 'guia',
-  'Yes Technology': 'yes',
-  'SonorIA': 'sonoria',
-};
+const PREVIEW_W = 320;
+const PREVIEW_H = 200;
+const OFFSET = 24;
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
+// Floating screenshot that follows the pointer on devices with a fine pointer.
+function usePointerPreview() {
+  const ref = useRef(null);
+  const frame = useRef(0);
+  const [enabled, setEnabled] = useState(false);
+  const [src, setSrc] = useState(null);
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
-};
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setEnabled(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => {
+      mq.removeEventListener('change', update);
+      cancelAnimationFrame(frame.current);
+    };
+  }, []);
 
-function ProjectCard({ project }) {
-  const { t } = useTranslation();
-  const slug = TITLE_SLUG_MAP[project.title] || project.title.toLowerCase().replace(/\s+/g, '-');
+  const move = (e) => {
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const el = ref.current;
+      if (!el) return;
+      // Flip to the left of / above the cursor near the viewport edges.
+      const x = clientX + OFFSET + PREVIEW_W > window.innerWidth ? clientX - OFFSET - PREVIEW_W : clientX + OFFSET;
+      const y = Math.min(Math.max(clientY - PREVIEW_H / 2, 8), window.innerHeight - PREVIEW_H - 8);
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+  };
 
-  const isGitHub = project.demoLink && project.demoLink.includes('github.com');
-  const isExternal = project.external && project.demoLink && project.demoLink !== '#';
-  const hasLink = project.demoLink && project.demoLink !== '#';
+  const handlers = (image) =>
+    enabled
+      ? {
+          onPointerEnter: (e) => { setSrc(image); move(e); },
+          onPointerMove: move,
+          onPointerLeave: () => setSrc(null),
+        }
+      : {};
 
-  const description = t(`projectData.${slug}.description`, { defaultValue: project.description });
+  const preview = enabled ? (
+    <div ref={ref} className={`projects__preview${src ? ' is-visible' : ''}`} aria-hidden="true">
+      {src && <img src={src} alt="" width={PREVIEW_W} height={PREVIEW_H} />}
+    </div>
+  ) : null;
 
-  return (
-    <article className="project-card">
-      <div className="project-card__image-wrapper">
-        <img
-          src={project.imageUrl}
-          alt={project.title}
-          loading="lazy"
-          className="project-card__image"
-          data-slug={project.slug}
-        />
-      </div>
-
-      <div className="project-card__body">
-        <div className="project-card__top">
-          <h3 className="project-card__title">{project.title}</h3>
-          <div className="project-card__links" aria-label={t('projects.techAria')}>
-            {hasLink && isGitHub && (
-              <a
-                href={project.demoLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card__icon-btn"
-                aria-label={t('projects.viewOnGithub', { name: project.title })}
-              >
-                <SiGithub size={15} aria-hidden="true" />
-              </a>
-            )}
-            {hasLink && isExternal && !isGitHub && (
-              <a
-                href={project.demoLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card__icon-btn"
-                aria-label={t('projects.visitProject', { name: project.title })}
-              >
-                <MdOpenInNew size={15} aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </div>
-
-        <p className="project-card__description">{description}</p>
-
-        <ul className="project-card__tech-list" aria-label={t('projects.techAria')}>
-          {project.technologies.map((tech) => (
-            <li key={tech.name} className="project-card__tech-badge">
-              {tech.name}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </article>
-  );
+  return { handlers, preview };
 }
 
 function ProjectsSection() {
   const { t } = useTranslation();
+  const { handlers, preview } = usePointerPreview();
 
   return (
-    <section id="projects" className="projects-section" aria-labelledby="projects-heading">
-      <div className="projects-section__inner">
-        <span className="projects-section__label">{t('projects.label')}</span>
-        <h2 id="projects-heading" className="projects-section__title">
-          {t('projects.title')}
-        </h2>
-        <p className="projects-section__subtitle">{t('projects.subtitle')}</p>
+    <section id="projects" className="section" aria-labelledby="projects-heading">
+      <div className="container section__grid">
+        <h2 id="projects-heading" className="section__title">{t('projects.title')}</h2>
 
-        <motion.div
-          className="projects-section__grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-        >
-          {projects.map((project) => (
-            <motion.div key={project.title} variants={cardVariants}>
-              <ProjectCard project={project} />
-            </motion.div>
+        <ul className="projects">
+          {linkedProjects.map((p) => (
+            <li key={p.slug}>
+              <a
+                className="projects__row"
+                href={p.demoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...handlers(`/${p.imageUrl}`)}
+              >
+                <span className="projects__name">{p.title}</span>
+                <span className="projects__summary">{t(`projectData.${p.slug}.summary`)}</span>
+                <span className="projects__stack mono muted">
+                  {p.technologies.map((tech) => tech.name).join(' · ')}
+                </span>
+                <span className="projects__year mono muted">
+                  {p.year}
+                  <span className="projects__arrow" aria-hidden="true">↗</span>
+                  <span className="sr-only">{t('projects.newTab')}</span>
+                </span>
+              </a>
+            </li>
           ))}
-        </motion.div>
+        </ul>
       </div>
+      {preview}
     </section>
   );
 }

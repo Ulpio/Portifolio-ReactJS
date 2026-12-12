@@ -38,12 +38,8 @@
     "skillsInAria": "Habilidades em {{category}}"
   },
   "projects": {
-    "label": "// projects",
     "title": "Projetos",
-    "subtitle": "Alguns dos projetos que desenvolvi e nos quais atuei.",
-    "viewOnGithub": "Ver {{name}} no GitHub",
-    "visitProject": "Visitar {{name}}",
-    "techAria": "Tecnologias utilizadas"
+    "newTab": "(abre em nova aba)"
   },
   "projectData": {
     "registartt": {
@@ -67,7 +63,8 @@
         "CRUD de projetos com audit log",
         "CI/CD com GitHub Actions (build + test)",
         "Dependabot e CodeQL para segurança e atualização"
-      ]
+      ],
+      "summary": "Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe."
     },
     "oxetech": {
       "description": "Plataforma do Governo do Estado de Alagoas para ensino de tecnologia. Reescrevi a API de JavaScript para Go, com respostas até 75% mais rápidas e diferentes níveis de acesso.",
@@ -77,7 +74,8 @@
         "Diferentes níveis de acesso e regras de negócio",
         "Respostas até 75% mais rápidas",
         "API organizada e fácil de manter"
-      ]
+      ],
+      "summary": "Plataforma de ensino de tecnologia do Governo de Alagoas. Migrei a API de JavaScript para Go."
     },
     "guia": {
       "description": "Hub de turismo que usa IA para montar roteiros de viagem personalizados a partir do perfil do viajante.",
@@ -101,7 +99,8 @@
         "Camada de master data em MySQL: modelo Objectclass/Relationclass e dezenas de migrations versionadas",
         "Deploy em Kubernetes (Istio) na AWS com Terraform e GitOps via ArgoCD",
         "Observabilidade com tracing distribuído (OpenTelemetry/Jaeger) e logs estruturados"
-      ]
+      ],
+      "summary": "Plataforma low-code corporativa com motor BPMN e backend distribuído em Go na AWS."
     },
     "sonoria": {
       "description": "Plataforma web com IA para análise automatizada de exames eletrofisiológicos auditivos (PEATE, PEAC, VEMP), para apoiar profissionais de saúde na decisão clínica.",
@@ -112,7 +111,8 @@
         "Visualização interativa de formas de onda",
         "Autenticação com perfis (profissional, estudante, professor)",
         "Migração de dados de sistemas legados (EPWin)"
-      ]
+      ],
+      "summary": "Plataforma web que usa IA para analisar exames eletrofisiológicos auditivos."
     }
   },
   "experience": {
