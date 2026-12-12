@@ -148,7 +148,8 @@
           "Liderei o time de backend, coordenando workflows de backend, frontend e DevOps",
           "Projetei e mantive serviços em Go, Java e Node.js com PostgreSQL e MongoDB",
           "Gerenciei deploys Docker/Kubernetes na AWS com pipelines CI/CD automatizados"
-        ]
+        ],
+        "company": "OxeTech (Governo de Alagoas)"
       }
     },
     "freelance": "Freelance",

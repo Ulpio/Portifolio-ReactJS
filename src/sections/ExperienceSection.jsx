@@ -20,7 +20,9 @@ function ExperienceSection() {
               <li key={exp.slug} className="xp__item">
                 <p className="xp__period mono muted">{exp.period}</p>
                 <article>
-                  <h3 className="xp__company">{exp.company}</h3>
+                  <h3 className="xp__company">
+                    {t(`experience.roles.${exp.slug}.company`, { defaultValue: exp.company })}
+                  </h3>
                   <p className="xp__role">
                     {role}
                     {typeKey && <span className="muted"> · {t(`experience.${typeKey}`)}</span>}

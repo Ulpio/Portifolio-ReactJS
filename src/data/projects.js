@@ -17,7 +17,7 @@ export const projects = [
     title: 'Vergo',
     technologies: [
       { name: 'Go', badge: 'go-badge' },
-      { name: 'Postgres', badge: 'postgres-badge' },
+      { name: 'PostgreSQL', badge: 'postgres-badge' },
       { name: 'Gin', badge: 'gin-badge' },
       { name: 'SQLC', badge: 'sqlc-badge' },
       { name: 'Stripe', badge: 'stripe-badge' },
@@ -35,7 +35,7 @@ export const projects = [
     technologies: [
       { name: 'Go', badge: 'go-badge' },
       { name: 'JavaScript', badge: 'js-badge' },
-      { name: 'Postgres', badge: 'postgres-badge' },
+      { name: 'PostgreSQL', badge: 'postgres-badge' },
     ],
     demoLink: 'https://oxetech.al.gov.br',
     imageUrl: 'oxetechlab.png',
@@ -47,7 +47,7 @@ export const projects = [
     technologies: [
       { name: 'Go', badge: 'go-badge' },
       { name: 'React', badge: 'react-badge' },
-      { name: 'Postgres', badge: 'postgres-badge' },
+      { name: 'PostgreSQL', badge: 'postgres-badge' },
       { name: 'GORM', badge: 'gorm-badge' },
       { name: 'AWS S3', badge: 's3-badge' },
       { name: 'AWS EC2', badge: 'ec2-badge' },
