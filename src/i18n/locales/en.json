@@ -7,37 +7,23 @@
     "backToTop": "Ulpio Netto - back to top"
   },
   "hero": {
-    "badge": "Open to opportunities",
-    "subtitle": "Backend Developer · Go & Java",
-    "bio": "Software Engineer with 5+ years of experience building high-throughput REST APIs, microservices at scale, and cloud infrastructure. Go, Java, PostgreSQL, Kubernetes, and AWS are my daily stack.",
-    "viewProjects": "View Projects",
-    "getInTouch": "Get in Touch",
-    "downloadCV": "Download CV",
-    "generatingCV": "Generating...",
-    "githubAria": "Ulpio Netto's GitHub",
-    "linkedinAria": "Ulpio Netto's LinkedIn",
-    "scrollAria": "Scroll to About section"
+    "downloadCV": "Download CV ↓",
+    "generatingCV": "Generating PDF…",
+    "lede": "I build Go and Java backends that hold up in production: APIs, legacy migrations, and infrastructure on AWS.",
+    "meta": "Brazil · open to opportunities",
+    "email": "Email"
   },
   "about": {
-    "label": "// about me",
-    "title": "About Me",
-    "p1": "Backend Developer and Software Engineer focused on Go, Java, REST APIs, and microservices architecture. I work with Docker, Kubernetes, AWS, PostgreSQL/MySQL, and CI/CD pipelines.",
-    "p2": "Built backends from scratch (Registartt, guIA Travel Hub) and worked on projects like OxeTech, SonorIA, and Yes Technology, including legacy database migration, REST API design, and technical team leadership.",
-    "p3": "Core stack: Go, Java, Node.js, PostgreSQL, MySQL, MongoDB, AWS, Docker, Kubernetes, Terraform, and DevOps practices for secure and predictable deliveries.",
-    "stats": {
-      "years": "years of experience",
-      "projects": "projects delivered",
-      "users": "users impacted",
-      "countries": "countries served"
-    },
-    "terminal": {
-      "location": "\"Brazil\"",
-      "email": "\"ulpionetto0@gmail.com\"",
-      "stack": "\"Go, Java, AWS, K8s\"",
-      "openTo": "\"new opportunities\"",
-      "languages": "\"EN (Fluent), 中文 (Learning)\""
-    },
-    "terminalAria": "Contact information in terminal style"
+    "title": "About",
+    "p1": "I have been a software engineer for 5+ years, almost always on the server side. At OxeTech I led the backend team and moved a JavaScript API to Go across 50+ endpoints, with responses up to 75% faster.",
+    "p2": "My recent work is enterprise systems in Go on AWS: field-level data privacy under Brazil's LGPD, queue-driven report generation, and Kubernetes deployments managed with Terraform and ArgoCD. On the side I maintain Vergo, an open-source SaaS foundation in Go.",
+    "tools": {
+      "languages": "Languages",
+      "frameworks": "Frameworks",
+      "databases": "Data",
+      "infra": "Infra",
+      "spoken": "Spoken"
+    }
   },
   "skills": {
     "label": "// skills",
