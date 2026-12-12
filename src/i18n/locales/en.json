@@ -76,7 +76,7 @@
         "Response times up to 75% faster",
         "Well-organized, maintainable API"
       ],
-      "summary": "Alagoas state tech-education platform. I moved its API from JavaScript to Go."
+      "summary": "Alagoas state tech-education platform; its API was migrated from JavaScript to Go."
     },
     "guia": {
       "description": "Tourism hub that uses AI to build personalized travel itineraries based on the traveler's profile.",
@@ -175,6 +175,6 @@
   },
   "seo": {
     "title": "Ulpio Netto – Backend Software Engineer (Go, Java, AWS)",
-    "description": "Portfolio of Ulpio Netto, Backend Developer with 5+ years of experience in Go, Java, REST APIs, microservices, Docker, Kubernetes, and AWS."
+    "description": "Ulpio Netto, Backend Software Engineer with 5+ years in Go, Java, REST APIs, microservices, Docker, Kubernetes and AWS. Resume, experience and projects."
   }
 }

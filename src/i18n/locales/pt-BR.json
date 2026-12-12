@@ -76,7 +76,7 @@
         "Respostas até 75% mais rápidas",
         "API organizada e fácil de manter"
       ],
-      "summary": "Plataforma de ensino de tecnologia do Governo de Alagoas. Migrei a API de JavaScript para Go."
+      "summary": "Plataforma de ensino de tecnologia do Governo de Alagoas; API migrada de JavaScript para Go."
     },
     "guia": {
       "description": "Hub de turismo que usa IA para montar roteiros de viagem personalizados a partir do perfil do viajante.",
@@ -175,6 +175,6 @@
   },
   "seo": {
     "title": "Ulpio Netto – Engenheiro de Software Backend (Go, Java, AWS)",
-    "description": "Portfolio de Ulpio Netto, Desenvolvedor Backend com 5+ anos de experiência em Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS."
+    "description": "Ulpio Netto, Engenheiro de Software Backend com mais de 5 anos em Go, Java, APIs REST, microsserviços, Docker, Kubernetes e AWS. Currículo e projetos."
   }
 }

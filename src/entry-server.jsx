@@ -1,7 +1,6 @@
 // Build-time entry: renders the page to static HTML per language and writes
 // the CV PDFs, so crawlers, AI readers and ATS tools get real content.
 import { renderToString } from 'react-dom/server';
-import { HelmetProvider } from 'react-helmet-async';
 import { renderToFile } from '@react-pdf/renderer';
 import i18n from './i18n';
 import App from './App';
@@ -10,12 +9,7 @@ import { CV_FILES } from './data/cvFiles';
 
 export async function renderPage(lng) {
   await i18n.changeLanguage(lng);
-  const helmetContext = {};
-  const html = renderToString(
-    <HelmetProvider context={helmetContext}>
-      <App />
-    </HelmetProvider>,
-  );
+  const html = renderToString(<App />);
   return { html, t: i18n.t.bind(i18n) };
 }
 

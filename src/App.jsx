@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import './styles/theme.css';
 import './styles/global.css';
@@ -15,17 +15,16 @@ function AppContent() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith('pt') ? 'pt-BR' : 'en';
 
+  // The <head> is written per language at build time (scripts/prerender.mjs);
+  // this keeps it in sync when the visitor switches language in the page.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t('seo.title');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('seo.description'));
+  }, [lang, t]);
+
   return (
     <>
-      <Helmet>
-        <html lang={lang} />
-        <title>{t('seo.title')}</title>
-        <meta name="description" content={t('seo.description')} />
-        <link rel="alternate" hrefLang="en" href="https://ulpionetto.dev/" />
-        <link rel="alternate" hrefLang="pt-BR" href="https://ulpionetto.dev/pt/" />
-        <link rel="alternate" hrefLang="x-default" href="https://ulpionetto.dev/" />
-      </Helmet>
-
       <a href="#main-content" className="skip-link">
         {t('a11y.skipToContent')}
       </a>

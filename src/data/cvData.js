@@ -42,7 +42,7 @@ export const cvData = {
     languages: ['Go (Golang)', 'Java', 'JavaScript', 'TypeScript', 'Python', 'Node.js', 'SQL'],
     databases: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Amazon RDS'],
     frameworks: ['Gin', 'SQLC', 'GORM', 'Spring Boot', 'React', 'FastAPI', 'Next.js'],
-    devops: ['AWS (EC2, S3, SQS, SNS, RDS)', 'Docker', 'Kubernetes', 'Terraform', 'Nginx', 'GitHub Actions', 'ArgoCD', 'CI/CD Pipelines'],
+    devops: ['AWS (EC2, S3, SQS, SNS, RDS)', 'Docker', 'Kubernetes', 'Terraform', 'Nginx', 'GitHub Actions', 'ArgoCD', 'CI/CD'],
     practices: {
       en: ['Microservices Architecture', 'REST API Design', 'Event-Driven Architecture', 'Infrastructure as Code', 'GitOps', 'Observability (OpenTelemetry, Jaeger)', 'Agile / Scrum'],
       pt: ['Arquitetura de Microsserviços', 'Design de APIs REST', 'Arquitetura Orientada a Eventos', 'Infraestrutura como Código', 'GitOps', 'Observabilidade (OpenTelemetry, Jaeger)', 'Ágil / Scrum'],

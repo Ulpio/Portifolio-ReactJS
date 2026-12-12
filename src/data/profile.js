@@ -31,6 +31,7 @@ export function buildJsonLd(lang, pageUrl) {
     jobTitle: pick(cvData.title, lang),
     description: pick(cvData.summary, lang)[0],
     email: `mailto:${cvData.contact.email}`,
+    telephone: cvData.contact.phone.replace(/[^\d+]/g, ''),
     url: `${SITE}/`,
     address: { '@type': 'PostalAddress', addressCountry: 'BR' },
     sameAs: [cvData.contact.github, cvData.contact.linkedin],
@@ -70,7 +71,7 @@ export function buildJsonLd(lang, pageUrl) {
       {
         '@type': 'ItemList',
         name: lang === 'pt' ? 'Projetos' : 'Projects',
-        itemListElement: linkedProjects.map((p, i) => ({
+        itemListElement: sideProjects().map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           item: {
@@ -149,9 +150,9 @@ export function buildLlmsTxt() {
   return [
     `# ${cvData.name}`,
     '',
-    `> ${pick(cvData.title, 'en')}. ${pick(cvData.summary, 'en')[0]}`,
+    `> ${pick(cvData.title, 'en')}, Brazil. ${pick(cvData.summary, 'en')[1]}`,
     '',
-    `Contact: ${c.email} · ${c.linkedin} · ${c.github}`,
+    `Location: ${c.location.en} · Contact: ${c.email} · ${c.linkedin} · ${c.github}`,
     '',
     '## Resume',
     `- [Resume (plain text, English)](${SITE}/resume.txt)`,
