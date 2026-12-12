@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { linkedProjects } from '../data/projects';
 import './ProjectsSection.css';
+import { asset } from '../data/site';
 
 function ProjectsSection() {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ function ProjectsSection() {
             <li key={p.slug}>
               <a className="project" href={p.demoLink} target="_blank" rel="noopener noreferrer">
                 <div className="project__media">
-                  <img src={p.cover} alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                  <img src={asset(p.cover)} alt="" width="1200" height="750" loading="lazy" decoding="async" />
                 </div>
                 <div className="project__head">
                   <h3 className="project__name">{p.title}</h3>

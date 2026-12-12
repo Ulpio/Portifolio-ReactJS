@@ -5,6 +5,7 @@
 // and headings, terracotta accent.
 import { Document, Page, View, Text, Link, StyleSheet } from '@react-pdf/renderer';
 import { cvData, pick, periodLabel } from '../../data/cvData.js';
+import { SITE_LABEL } from '../../data/site.js';
 import { skillRows, sideProjects } from '../../data/profile.js';
 import en from '../../i18n/locales/en.json';
 import pt from '../../i18n/locales/pt-BR.json';
@@ -79,7 +80,7 @@ function CVDocument({ lang = 'en' }) {
   const c = cvData.contact;
   const title = pick(cvData.title, lang);
 
-  const contactLine = [c.email, c.phone, pick(c.location, lang), c.linkedinShort, c.githubShort, 'ulpionetto.dev'].join('  |  ');
+  const contactLine = [c.email, c.phone, pick(c.location, lang), c.linkedinShort, c.githubShort, SITE_LABEL].join('  |  ');
   const workMode = pick(c.workMode, lang);
 
   return (
@@ -88,8 +89,8 @@ function CVDocument({ lang = 'en' }) {
       author={cvData.name}
       subject={`${cvData.name} - ${title}`}
       keywords={skillRows(lang).map(([, items]) => items).join(', ')}
-      creator="ulpionetto.dev"
-      producer="ulpionetto.dev"
+      creator={SITE_LABEL}
+      producer={SITE_LABEL}
       language={lang === 'pt' ? 'pt-BR' : 'en'}
     >
       <Page size="A4" style={s.page}>

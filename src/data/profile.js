@@ -1,3 +1,4 @@
+import { SITE_URL, SITE_LABEL } from './site.js';
 // Machine-readable views of cvData (JSON-LD, plain-text resume, llms.txt).
 // Built at prerender time so the page, the CV and AI readers share one source.
 import { cvData, pick, periodLabel } from './cvData.js';
@@ -6,7 +7,7 @@ import { CV_FILES } from './cvFiles.js';
 import en from '../i18n/locales/en.json';
 import pt from '../i18n/locales/pt-BR.json';
 
-const SITE = 'https://ulpionetto.dev';
+const SITE = SITE_URL;
 const copy = { en, pt };
 
 const allSkills = (lang) => [
@@ -123,7 +124,7 @@ export function buildResumeText(lang) {
   const lines = [
     cvData.name,
     pick(cvData.title, lang),
-    [c.email, c.phone, pick(c.location, lang), c.linkedinShort, c.githubShort, 'ulpionetto.dev'].join(' | '),
+    [c.email, c.phone, pick(c.location, lang), c.linkedinShort, c.githubShort, SITE_LABEL].join(' | '),
     pick(c.workMode, lang),
     '',
     h.summary,

@@ -8,9 +8,7 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
-const SITE = 'https://ulpionetto.dev';
-
-const { renderPage, renderCVs, buildJsonLd, buildResumeText, buildLlmsTxt } = await import(
+const { SITE_URL: SITE, renderPage, renderCVs, buildJsonLd, buildResumeText, buildLlmsTxt } = await import(
   pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href
 );
 
@@ -57,4 +55,23 @@ await renderCVs(dist);
 await writeFile(path.join(dist, 'resume.txt'), buildResumeText('en'));
 await writeFile(path.join(dist, 'curriculo.txt'), buildResumeText('pt'));
 await writeFile(path.join(dist, 'llms.txt'), buildLlmsTxt());
-console.log('wrote CV PDFs, resume.txt, curriculo.txt, llms.txt');
+const today = new Date().toISOString().slice(0, 10);
+const alt = `
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}/pt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/" />`;
+await writeFile(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod>${alt}
+  </url>
+  <url><loc>${SITE}/pt/</loc><lastmod>${today}</lastmod>${alt}
+  </url>
+  <url><loc>${SITE}/Ulpio-Netto-Resume.pdf</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${SITE}/Ulpio-Netto-Curriculo.pdf</loc><lastmod>${today}</lastmod></url>
+</urlset>
+`,
+);
+await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log('wrote CV PDFs, resume.txt, curriculo.txt, llms.txt, sitemap.xml, robots.txt');

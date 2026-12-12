@@ -1,3 +1,4 @@
+import { BASE_PATH } from '../data/site';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -20,7 +21,8 @@ i18n
     },
     detection: {
       order: ['querystring', 'path', 'localStorage', 'navigator'],
-      lookupFromPathIndex: 0,
+      // First path segment after the base path, e.g. /<base>/pt/
+      lookupFromPathIndex: BASE_PATH.split('/').filter(Boolean).length,
       lookupQuerystring: 'lang',
       lookupLocalStorage: 'i18nextLng',
       caches: ['localStorage'],

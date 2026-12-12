@@ -6,6 +6,8 @@
  * Use periodLabel() to display them.
  */
 
+import { SITE_URL } from './site.js';
+
 export const cvData = {
   name: 'Ulpio Netto',
 
@@ -23,7 +25,7 @@ export const cvData = {
     linkedinShort: 'linkedin.com/in/ulpionetto',
     github: 'https://github.com/Ulpio',
     githubShort: 'github.com/Ulpio',
-    website: 'https://ulpionetto.dev',
+    website: SITE_URL,
   },
 
   title: {

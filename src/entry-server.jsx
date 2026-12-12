@@ -19,4 +19,5 @@ export async function renderCVs(outDir) {
   }
 }
 
+export { SITE_URL } from './data/site';
 export { buildJsonLd, buildResumeText, buildLlmsTxt } from './data/profile';
