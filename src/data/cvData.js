@@ -80,7 +80,7 @@ export const cvData = {
     {
       slug: 'nio',
       logo: '/logos/nio.webp',
-      summary: { en: 'Legacy microservices in Java / Spring Boot; newer ones in TypeScript, JavaScript and Go.', pt: 'Microsserviços legados em Java / Spring Boot; os mais novos em TypeScript, JavaScript e Go.' },
+      summary: { en: 'I look after legacy Spring Boot microservices and build new ones in Go and TypeScript.', pt: 'Cuido de microsserviços legados em Spring Boot e desenvolvo novos em Go e TypeScript.' },
       company: 'Nio',
       start: '2026-07',
       end: null,
@@ -179,7 +179,7 @@ export const cvData = {
       start: '2024-10',
       end: '2025-03',
       role: { en: 'Backend Software Engineer', pt: 'Engenheiro de Software Backend' },
-      employment: null,
+      employment: { en: 'Freelance', pt: 'Freelance' },
       stack: 'Go · Gin · SQLC · PostgreSQL',
       highlights: {
         en: [
@@ -206,11 +206,11 @@ export const cvData = {
       previous: {
         start: '2022-03',
         end: '2023-06',
-        role: { en: 'Backend Developer', pt: 'Desenvolvedor Backend' },
+        role: { en: 'Backend Developer and Instructor', pt: 'Desenvolvedor Backend e Instrutor' },
         employment: { en: 'Grant-funded', pt: 'Bolsa' },
         highlights: {
-          en: ['Backend development on the same platform before taking over the team'],
-          pt: ['Desenvolvimento backend na mesma plataforma, antes de assumir a liderança do time'],
+          en: ['Backend development on the same platform and teaching as an instructor, before taking over the team'],
+          pt: ['Desenvolvimento backend na mesma plataforma e aulas como instrutor, antes de assumir a liderança do time'],
         },
       },
       stack: 'Go · Java · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · AWS',
