@@ -8,6 +8,7 @@
   "hero": {
     "downloadCV": "Baixar CV ↓",
     "lede": "Engenheiro de software backend. Go, Java, filas e Kubernetes na AWS.",
+    "freelance": "Também aceito freelas: construo o backend do seu MVP ou ajudo com um sistema que já existe.",
     "meta": "Maceió, Brasil · remoto, híbrido ou presencial · aberto a realocação",
     "since": {
       "label": "backend em produção",
@@ -17,7 +18,7 @@
   },
   "about": {
     "title": "Sobre",
-    "p1": "Trabalho como engenheiro de software desde 2022, quase sempre do lado do servidor. Hoje estou na Nio, trabalhando com microsserviços em Java.",
+    "p1": "Trabalho como engenheiro de software desde 2022, quase sempre do lado do servidor. Hoje estou na Nio, onde mantenho microsserviços legados em Java / Spring Boot e desenvolvo serviços mais novos em TypeScript, JavaScript e Go.",
     "p2": "Antes, construí sistemas corporativos em Go na AWS na Yes Technology: privacidade de dados por campo seguindo a LGPD, geração de relatórios orientada a filas e deploy em Kubernetes com Terraform e ArgoCD. Também liderei dois times: o de backend do OxeTech e o time multidisciplinar que entregou o MVP da SonorIA.",
     "tools": {
       "languages": "Linguagens",
@@ -38,7 +39,7 @@
   },
   "footer": {
     "cta": "Vamos conversar.",
-    "lede": "Tem uma vaga de backend ou um sistema que precisa de ajuda? Email é o jeito mais rápido de falar comigo.",
+    "lede": "Tem uma vaga de backend, um freela ou um sistema que precisa de ajuda? Email é o jeito mais rápido de falar comigo.",
     "copy": "Copiar",
     "copied": "Copiado",
     "backToTop": "Voltar ao topo ↑"
@@ -57,7 +58,7 @@
   },
   "projectData": {
     "nio": {
-      "summary": "Provedora de internet fibra (antiga Oi Fibra). Desenvolvo microsserviços em Java."
+      "summary": "Provedora de internet fibra (antiga Oi Fibra). Trabalho com microsserviços em Java / Spring Boot, TypeScript, JavaScript e Go."
     },
     "vergo": {
       "summary": "Base SaaS open source em Go: multi-tenancy, RBAC, JWT e cobrança com Stripe."

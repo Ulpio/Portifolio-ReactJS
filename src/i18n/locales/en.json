@@ -8,6 +8,7 @@
   "hero": {
     "downloadCV": "Download CV ↓",
     "lede": "Backend software engineer. Go, Java, queues and Kubernetes on AWS.",
+    "freelance": "Also open to freelance work: I can build your MVP's backend or help with a system you already run.",
     "meta": "Maceió, Brazil · remote, hybrid or on-site · open to relocation",
     "since": {
       "label": "backend in production",
@@ -17,7 +18,7 @@
   },
   "about": {
     "title": "About",
-    "p1": "I have worked as a software engineer since 2022, almost always on the server side. Today I am at Nio, working on Java microservices.",
+    "p1": "I have worked as a software engineer since 2022, almost always on the server side. Today I am at Nio, where I maintain legacy Java / Spring Boot microservices and build newer services in TypeScript, JavaScript and Go.",
     "p2": "Before that I built enterprise systems in Go on AWS at Yes Technology: field-level data privacy under Brazil's LGPD, queue-driven report generation, and Kubernetes deployments managed with Terraform and ArgoCD. I have also led two teams: OxeTech's backend team and the multidisciplinary team behind the SonorIA MVP.",
     "tools": {
       "languages": "Languages",
@@ -38,7 +39,7 @@
   },
   "footer": {
     "cta": "Let's talk.",
-    "lede": "Hiring for a backend role, or have a system that needs work? Email is the fastest way to reach me.",
+    "lede": "Hiring for a backend role, planning a freelance project, or have a system that needs work? Email is the fastest way to reach me.",
     "copy": "Copy",
     "copied": "Copied",
     "backToTop": "Back to top ↑"
@@ -57,7 +58,7 @@
   },
   "projectData": {
     "nio": {
-      "summary": "Brazilian fiber internet provider (formerly Oi Fibra). I build Java microservices there."
+      "summary": "Brazilian fiber internet provider (formerly Oi Fibra). I work on its microservices in Java / Spring Boot, TypeScript, JavaScript and Go."
     },
     "vergo": {
       "summary": "Open-source SaaS foundation in Go: multi-tenancy, RBAC, JWT and Stripe billing."

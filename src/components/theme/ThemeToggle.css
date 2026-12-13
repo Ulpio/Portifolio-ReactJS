@@ -2,12 +2,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   color: var(--text-muted);
   transition: color var(--ease);
 }
 
 .theme-toggle:hover {
   color: var(--text);
+}
+
+/* Larger touch area, icon still flush with the page margin. */
+@media (min-width: 760px) {
+  .theme-toggle {
+    margin-right: -13px;
+  }
 }

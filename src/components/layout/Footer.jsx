@@ -34,8 +34,7 @@ function CopyEmail({ email }) {
 
 function Footer() {
   const { t, i18n } = useTranslation();
-  const { email, github, linkedin, phone } = cvData.contact;
-  const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}`;
+  const { email, github, linkedin, whatsapp } = cvData.contact;
   const year = new Date().getFullYear();
 
   return (
