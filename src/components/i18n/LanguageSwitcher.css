@@ -1,5 +1,7 @@
 .lang-switcher {
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   gap: 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;

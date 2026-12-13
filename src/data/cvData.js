@@ -5,6 +5,10 @@
  * `summary` is the one-line result shown on the site; `logo` is a
  * single-color mark in public/logos (null: the name is set as a wordmark).
  *
+ * `employment` is the kind of contract, so overlapping dates explain
+ * themselves (null: not stated). `previous` is an earlier role at the same
+ * company.
+ *
  * Dates: `start`/`end` are ISO (YYYY or YYYY-MM); `end: null` means current.
  * Use periodLabel() to display them.
  */
@@ -29,6 +33,7 @@ export const cvData = {
     github: 'https://github.com/Ulpio',
     githubShort: 'github.com/Ulpio',
     website: SITE_URL,
+    whatsapp: 'https://wa.me/5582998118668',
   },
 
   title: {
@@ -38,11 +43,11 @@ export const cvData = {
 
   summary: {
     en: [
-      'Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently at Nio, working on Java microservices.',
+      'Backend software engineer building, since 2022, REST APIs, microservices and cloud infrastructure in Go and Java, with PostgreSQL, MySQL, Docker, Kubernetes and AWS. Currently at Nio, maintaining legacy Java / Spring Boot microservices and building newer services in TypeScript, JavaScript and Go.',
       'Has led two teams: a 4-person backend team that moved a state-government platform with 20,000+ users from JavaScript to Go, cutting average API response time from 200 ms to 60 ms, and a multidisciplinary team (AI, frontend, backend, research) that shipped the SonorIA MVP.',
     ],
     pt: [
-      'Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje na Nio, trabalhando com microsserviços em Java.',
+      'Engenheiro de software backend que constrói, desde 2022, APIs REST, microsserviços e infraestrutura em nuvem com Go e Java, PostgreSQL, MySQL, Docker, Kubernetes e AWS. Hoje na Nio, mantendo microsserviços legados em Java / Spring Boot e desenvolvendo serviços mais novos em TypeScript, JavaScript e Go.',
       'Liderou dois times: um time de backend de 4 pessoas que migrou de JavaScript para Go uma plataforma do governo estadual com mais de 20 mil usuários, reduzindo o tempo médio de resposta da API de 200 ms para 60 ms, e um time multidisciplinar (IA, frontend, backend, pesquisa) que entregou o MVP da SonorIA.',
     ],
   },
@@ -75,15 +80,22 @@ export const cvData = {
     {
       slug: 'nio',
       logo: '/logos/nio.webp',
-      summary: { en: 'Java microservices.', pt: 'Microsserviços Java.' },
+      summary: { en: 'Microservices in Java, JavaScript, TypeScript and Go.', pt: 'Microsserviços em Java, JavaScript, TypeScript e Go.' },
       company: 'Nio',
       start: '2026-07',
       end: null,
       role: { en: 'Software Engineer (Mid-level)', pt: 'Engenheiro de Software Pleno' },
-      stack: 'Java · Microservices',
+      employment: { en: 'Permanent', pt: 'CLT' },
+      stack: 'Java · Spring Boot · TypeScript · JavaScript · Go',
       highlights: {
-        en: ['Building and maintaining Java microservices'],
-        pt: ['Desenvolvimento e manutenção de microsserviços em Java'],
+        en: [
+          'Maintain legacy microservices in Java with Spring Boot',
+          'Build and maintain newer microservices in TypeScript, JavaScript and Go, with the language chosen per service',
+        ],
+        pt: [
+          'Manutenção de microsserviços legados em Java com Spring Boot',
+          'Desenvolvimento e manutenção de microsserviços mais novos em TypeScript, JavaScript e Go, com a linguagem definida por serviço',
+        ],
       },
     },
     {
@@ -93,11 +105,12 @@ export const cvData = {
       company: 'SonorIA',
       start: '2026-02',
       end: '2026-12',
-      role: { en: 'Tech Lead (Freelance)', pt: 'Tech Lead (Freelance)' },
+      role: { en: 'Tech Lead', pt: 'Tech Lead' },
+      employment: { en: 'Freelance', pt: 'Freelance' },
       stack: 'Node.js · TypeScript · Python · FastAPI · Next.js · PostgreSQL',
       highlights: {
         en: [
-          'Led the delivery of the MVP of an AI platform that analyzes auditory electrophysiology exams (PEATE, PEAC, VEMP) to support clinicians',
+          'Led the delivery of the MVP of an AI platform that analyzes auditory electrophysiology exams (ABR, CAEP, VEMP) to support clinicians',
           'Coordinated a multidisciplinary team across AI, frontend, backend and research',
         ],
         pt: [
@@ -109,15 +122,16 @@ export const cvData = {
     {
       slug: 'yes',
       logo: '/logos/yes.webp',
-      summary: { en: 'LGPD privacy with 100% of sensitive-data access audited; asynchronous reports over SQS.', pt: 'Privacidade LGPD com 100% dos acessos sensíveis auditados; relatórios assíncronos via SQS.' },
+      summary: { en: 'Data privacy under LGPD (Brazil\'s GDPR equivalent), with 100% of sensitive-data access audited; asynchronous reports over SQS.', pt: 'Privacidade LGPD com 100% dos acessos sensíveis auditados; relatórios assíncronos via SQS.' },
       company: 'Yes Technology',
       start: '2025-09',
       end: '2026-06',
       role: { en: 'Backend Software Engineer', pt: 'Engenheiro de Software Backend' },
+      employment: { en: 'Permanent', pt: 'CLT' },
       stack: 'Go · TypeScript · MySQL · PostgreSQL · AWS SQS/SNS · S3 · Kubernetes · Terraform · ArgoCD',
       highlights: {
         en: [
-          'Designed and shipped a field-level privacy system (LGPD) that audits 100% of sensitive-data access, with a justified-access flow, masking, and an audit trail in Go, rolled out gradually behind a feature flag',
+          'Designed and shipped a field-level privacy system (LGPD, Brazil\'s GDPR equivalent) that audits 100% of sensitive-data access, with a justified-access flow, masking, and an audit trail in Go, rolled out gradually behind a feature flag',
           'Built an asynchronous report-generation microservice in Go from scratch (PDF/XLS), processing hundreds of reports per month via AWS SQS/SNS, with S3 storage and a TypeScript CLI running on Kubernetes',
           "Implemented object-level access control that met the client's compliance requirement, covering the MySQL schema, business logic, and UUID-traceable error messages, validated by integration tests",
           'Evolved the MySQL master-data layer with dozens of versioned migrations (Objectclass/Relationclass model), fixing referential integrity and translations',
@@ -139,7 +153,8 @@ export const cvData = {
       company: 'guIA Travel Hub',
       start: '2025-06',
       end: '2025-10',
-      role: { en: 'Backend Developer (Freelance)', pt: 'Desenvolvedor Backend (Freelance)' },
+      role: { en: 'Backend Developer', pt: 'Desenvolvedor Backend' },
+      employment: { en: 'Freelance', pt: 'Freelance' },
       stack: 'Go · Java · PostgreSQL · AWS EC2 · S3',
       highlights: {
         en: [
@@ -164,6 +179,7 @@ export const cvData = {
       start: '2024-10',
       end: '2025-03',
       role: { en: 'Backend Software Engineer', pt: 'Engenheiro de Software Backend' },
+      employment: { en: 'Freelance', pt: 'Freelance' },
       stack: 'Go · Gin · SQLC · PostgreSQL',
       highlights: {
         en: [
@@ -181,11 +197,22 @@ export const cvData = {
     {
       slug: 'oxetech',
       logo: '/logos/oxetech.webp',
-      summary: { en: 'Led the 4-person team that moved the API to Go, serving 20,000+ users.', pt: 'Liderei o time de 4 pessoas que levou a API para Go, com 20 mil+ usuários.' },
+      summary: { en: 'Led the 4-person team that moved the API from JavaScript to Go: 200 ms to 60 ms on average, for 20,000+ users.', pt: 'Liderei o time de 4 pessoas que migrou a API de JavaScript para Go: de 200 para 60 ms em média, com 20 mil+ usuários.' },
       company: { en: 'OxeTech (State Government of Alagoas)', pt: 'OxeTech (Governo de Alagoas)' },
-      start: '2022-03',
+      start: '2023-07',
       end: '2025-09',
       role: { en: 'Backend Team Lead', pt: 'Tech Lead de Backend' },
+      employment: { en: 'Grant-funded', pt: 'Bolsa' },
+      previous: {
+        start: '2022-03',
+        end: '2023-06',
+        role: { en: 'Backend Developer and Instructor', pt: 'Desenvolvedor Backend e Instrutor' },
+        employment: { en: 'Grant-funded', pt: 'Bolsa' },
+        highlights: {
+          en: ['Backend development on the same platform and teaching as an instructor, before taking over the team'],
+          pt: ['Desenvolvimento backend na mesma plataforma e aulas como instrutor, antes de assumir a liderança do time'],
+        },
+      },
       stack: 'Go · Java · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · AWS',
       highlights: {
         en: [
@@ -194,6 +221,7 @@ export const cvData = {
           'Coordinated backend, frontend and DevOps workflows',
           'Designed and maintained services in Go, Java and Node.js with PostgreSQL and MongoDB',
           'Managed Docker/Kubernetes deployments on AWS with automated CI/CD pipelines',
+          'Taught the OxeTech Go and Spring Boot courses in the first half of 2025',
         ],
         pt: [
           'Liderei um time de backend de 4 pessoas na migração de uma API legada em JavaScript para Go (50+ endpoints), reduzindo o tempo médio de resposta de 200 ms para 60 ms',
@@ -201,6 +229,7 @@ export const cvData = {
           'Coordenei os fluxos de trabalho de backend, frontend e DevOps',
           'Projetei e mantive serviços em Go, Java e Node.js com PostgreSQL e MongoDB',
           'Gerenciei deploys Docker/Kubernetes na AWS com pipelines CI/CD automatizados',
+          'Ministrei os cursos de Go e de Spring Boot do OxeTech no primeiro semestre de 2025',
         ],
       },
     },
@@ -234,3 +263,10 @@ export function periodLabel({ start, end }, lang) {
   const to = dateLabel(end, lang);
   return from === to ? from : `${from} – ${to}`;
 }
+
+/** Roles held at one company, newest first. */
+export const rolesOf = (exp) => [exp, ...(exp.previous ? [exp.previous] : [])];
+
+/** Role, dates and kind of contract, in that order, for one-line displays. */
+export const roleParts = (role, lang) =>
+  [pick(role.role, lang), periodLabel(role, lang), pick(role.employment, lang)].filter(Boolean);

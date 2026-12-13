@@ -1,7 +1,7 @@
 import { SITE_URL, SITE_LABEL } from './site.js';
 // Machine-readable views of cvData (JSON-LD, plain-text resume, llms.txt).
 // Built at prerender time so the page, the CV and AI readers share one source.
-import { cvData, pick, periodLabel } from './cvData.js';
+import { cvData, pick, periodLabel, rolesOf, roleParts } from './cvData.js';
 import { linkedProjects } from './projects.js';
 import { CV_FILES } from './cvFiles.js';
 import en from '../i18n/locales/en.json';
@@ -18,13 +18,13 @@ const allSkills = (lang) => [
   ...pick(cvData.skills.practices, lang),
 ];
 
-const role = (exp, lang) => ({
+const roles = (exp, lang) => rolesOf(exp).map((r) => ({
   '@type': 'OrganizationRole',
-  roleName: pick(exp.role, lang),
-  startDate: exp.start,
-  ...(exp.end ? { endDate: exp.end } : {}),
-  [exp.end === null ? 'worksFor' : 'alumniOf']: { '@type': 'Organization', name: pick(exp.company, 'en') },
-});
+  roleName: pick(r.role, lang),
+  startDate: r.start,
+  ...(r.end ? { endDate: r.end } : {}),
+  [r.end === null ? 'worksFor' : 'alumniOf']: { '@type': 'Organization', name: pick(exp.company, 'en') },
+}));
 
 export function buildJsonLd(lang, pageUrl) {
   const person = {
@@ -47,9 +47,9 @@ export function buildJsonLd(lang, pageUrl) {
     knowsLanguage: cvData.languages.map((l) => l.lang.en),
     // Current roles go under worksFor, past roles and school under alumniOf
     // (schema.org Role pattern), so readers don't take old jobs as current.
-    worksFor: cvData.experience.filter((exp) => exp.end === null).map((exp) => role(exp, lang)),
+    worksFor: cvData.experience.filter((exp) => exp.end === null).flatMap((exp) => roles(exp, lang)),
     alumniOf: [
-      ...cvData.experience.filter((exp) => exp.end !== null).map((exp) => role(exp, lang)),
+      ...cvData.experience.filter((exp) => exp.end !== null).flatMap((exp) => roles(exp, lang)),
       ...cvData.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
     ],
     subjectOf: Object.entries(CV_FILES).map(([l, file]) => ({
@@ -91,14 +91,17 @@ export function buildJsonLd(lang, pageUrl) {
 }
 
 const H = {
-  en: { summary: 'SUMMARY', skills: 'SKILLS', experience: 'EXPERIENCE', projects: 'PROJECTS', education: 'EDUCATION', languages: 'LANGUAGES' },
+  en: { summary: 'SUMMARY', skills: 'SKILLS', experience: 'EXPERIENCE', projects: 'PROJECTS', education: 'EDUCATION', languages: 'SPOKEN LANGUAGES' },
   pt: { summary: 'RESUMO', skills: 'HABILIDADES', experience: 'EXPERIÊNCIA', projects: 'PROJETOS', education: 'FORMAÇÃO', languages: 'IDIOMAS' },
 };
 
 const SKILL_LABELS = {
-  en: { languages: 'Languages', frameworks: 'Frameworks', databases: 'Databases', devops: 'Cloud & DevOps', practices: 'Practices' },
+  en: { languages: 'Programming Languages', frameworks: 'Frameworks', databases: 'Databases', devops: 'Cloud & DevOps', practices: 'Practices' },
   pt: { languages: 'Linguagens', frameworks: 'Frameworks', databases: 'Bancos de dados', devops: 'Cloud & DevOps', practices: 'Práticas' },
 };
+
+export const STACK_LABEL = { en: 'Technologies', pt: 'Tecnologias' };
+export const stackList = (role) => role.stack.split(' · ').join(', ');
 
 /** Skill rows shared by the plain-text resume and the PDF. */
 export function skillRows(lang) {
@@ -136,9 +139,12 @@ export function buildResumeText(lang) {
     h.experience,
   ];
   for (const exp of cvData.experience) {
-    lines.push(`${pick(exp.company, lang)} | ${pick(exp.role, lang)} | ${periodLabel(exp, lang)}`);
-    for (const hl of pick(exp.highlights, lang)) lines.push(`- ${hl}`);
-    lines.push('');
+    for (const r of rolesOf(exp)) {
+      lines.push([pick(exp.company, lang), ...roleParts(r, lang)].join(' | '));
+      for (const hl of pick(r.highlights, lang)) lines.push(`- ${hl}`);
+      if (r.stack) lines.push(`${STACK_LABEL[lang]}: ${stackList(r)}`);
+      lines.push('');
+    }
   }
   lines.push(h.projects);
   for (const p of sideProjects()) {

@@ -43,7 +43,7 @@
 .hero__since-year {
   font-size: clamp(4.5rem, 10vw, 9.4rem);
   font-weight: 900;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   line-height: 0.85;
 }
 
@@ -69,6 +69,14 @@
   font-size: clamp(1.3rem, 2.1vw, 1.65rem);
   line-height: 1.25;
   font-weight: 500;
+}
+
+.hero__freelance {
+  position: relative;
+  max-width: 30rem;
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
 }
 
 .hero__actions {
@@ -101,7 +109,8 @@
 
 .hero__social {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
 }
 
 .hero__social a {

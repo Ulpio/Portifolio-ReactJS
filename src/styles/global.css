@@ -176,6 +176,11 @@ ol {
   outline-offset: 3px;
 }
 
+/* Green on green would hide the ring. */
+.hero-band :focus-visible {
+  outline-color: var(--band-text);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
