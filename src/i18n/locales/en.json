@@ -18,7 +18,7 @@
   },
   "about": {
     "title": "About",
-    "p1": "I have worked as a software engineer since 2022, almost always on the server side. Today I am at Nio, where I look after legacy Spring Boot microservices and build new ones in Go and TypeScript.",
+    "p1": "I have worked as a software engineer since 2022, almost always on the server side. Today I am at Nio, working on microservices in Java, JavaScript, TypeScript and Go.",
     "p2": "Before that I built enterprise systems in Go on AWS at Yes Technology: field-level data privacy under Brazil's LGPD, queue-driven report generation, and Kubernetes deployments managed with Terraform and ArgoCD. I have also led two teams: OxeTech's backend team and the multidisciplinary team behind the SonorIA MVP.",
     "tools": {
       "languages": "Languages",

@@ -80,7 +80,7 @@ export const cvData = {
     {
       slug: 'nio',
       logo: '/logos/nio.webp',
-      summary: { en: 'I look after legacy Spring Boot microservices and build new ones in Go and TypeScript.', pt: 'Cuido de microsserviços legados em Spring Boot e desenvolvo novos em Go e TypeScript.' },
+      summary: { en: 'Microservices in Java, JavaScript, TypeScript and Go.', pt: 'Microsserviços em Java, JavaScript, TypeScript e Go.' },
       company: 'Nio',
       start: '2026-07',
       end: null,
